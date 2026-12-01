@@ -223,11 +223,11 @@ export const AnimalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           };
         }
 
-        // Migration: Purge removed animal Tofu (id: 23) so it never appears even from cache
-        data = data.filter((a: Animal) => a.id !== '23');
+        // Migration: Purge removed animals Tofu (id: 23), Roma (id: 41) and Remo (id: 42) so they never appear even from cache
+        data = data.filter((a: Animal) => a.id !== '23' && a.id !== '41' && a.id !== '42');
 
-        // Migration: Ensure Sidra (5), Cava (6), Ana Mena (8), Coral (10), Selva (16), Irati (17), Ona (18), Brisa (19), Nikki (22), Marimar (24), Tom Holland (25), Mariah Carey (26), Camada Tres Salsas (27, 28, 29), Camada Blanca (30, 31, 32), Nuevas Bebitas (33, 34), Nuevos Hermanitos (35, 36, 37), Ratona (38), Nuevos Bebés Dúo (39, 40) y Roma & Remo (41, 42) have updated image and details
-        ['5', '6', '8', '10', '16', '17', '18', '19', '22', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42'].forEach(id => {
+        // Migration: Ensure Sidra (5), Cava (6), Ana Mena (8), Coral (10), Selva (16), Irati (17), Ona (18), Brisa (19), Nikki (22), Marimar (24), Tom Holland (25), Mariah Carey (26), Camada Tres Salsas (27, 28, 29), Camada Blanca (30, 31, 32), Nuevas Bebitas (33, 34), Nuevos Hermanitos (35, 36, 37), Ratona (38), Nuevos Bebés (39, 40), Carbonara (43) y Michigan (44) have updated image and details
+        ['5', '6', '8', '10', '16', '17', '18', '19', '22', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '43', '44'].forEach(id => {
           const idx = data.findIndex((a: Animal) => a.id === id);
           const source = INITIAL_ANIMALS.find(a => a.id === id);
           if (idx !== -1 && source) {
@@ -269,7 +269,7 @@ export const AnimalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         });
 
         // Migration: Ensure new animals are added if not present
-        const newAnimalIds = ['13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42'];
+        const newAnimalIds = ['13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '43', '44'];
         newAnimalIds.forEach(id => {
           const hasAnimal = data.some((a: Animal) => a.id === id);
           if (!hasAnimal) {

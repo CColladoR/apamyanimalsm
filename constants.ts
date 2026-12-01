@@ -1,5 +1,5 @@
 import { Animal, TeamMember, DonationMethod } from './types';
-import { RATONA_MYSTERY_IMAGE, ROMA_MYSTERY_IMAGE, REMO_MYSTERY_IMAGE } from './data/mysteryCat';
+import { RATONA_MYSTERY_IMAGE } from './data/mysteryCat';
 
 export const ANIMALS: Animal[] = [
   {
@@ -755,20 +755,20 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     name: 'Ratona',
     species: 'Gato',
     breed: 'Común Europeo',
-    age: '1 mes',
+    age: '2.5 meses',
     gender: 'Hembra',
     size: 'Cachorro',
     imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/IMG-20261024-WA0056.jpg',
     imageScale: 1.45,
     imagePosition: '50% 38%',
-    description: 'Ratona es una cachorrita de 1 mes desparasitada, rescatada con los ojitos en estado muy grave y totalmente ciega. Trabajamos en su recuperación y seguimiento oftalmológico.',
-    story: '¡Os presentamos a la pequeña Ratona! 🐭✨\n\nRatona es una adorable gatita de tan solo 1 mesecito de vida que acaba de llegar bajo la tutela y el cariño de APA Myanimalsm 🐾\n\nLlegó con unos ojitos en un estado lamentable y totalmente ciega 💔 A día de hoy trabajamos en su recuperación para intentar conseguir que tenga la mejor vida posible dada su condición. Próximamente tendremos visita en consulta de especialización de oftalmología para continuar con su tratamiento.\n\nAl ser tan chiquitita, actualmente se encuentra en una casa de acogida temporal donde recibe todos los cuidados especializados, tomas, calor y atención constante las 24 horas para salir adelante fuerte y sana ❤️🩹\n\n🩺 Estado veterinario:\nPor el momento ya se encuentra desparasitada y recibiendo sus primeros cuidados esenciales junto a su tratamiento oftalmológico. En cuanto alcance la edad y el peso adecuados, se completará el resto de su protocolo veterinario (test FELV/FIV, vacunas, microchip y futura esterilización).\n\n🤫 ¡Próximamente en adopción!\nAún no está abierta su adopción oficial mientras continúa recuperándose y desarrollándose en su hogar de acogida. ¡Iremos actualizando todas sus novedades e historias en redes y muy pronto abriremos su proceso!\n\n¿Quieres colaborar con sus cuidados, visitas de oftalmología y etapa de crecimiento? Puedes ayudarnos amadrinándola o con un donativo para sus gastos veterinarios ❤️\n\n🌸PayPal: myanimalsm@gmail.com\n🌸Bizum: 04872 (sección donativos de la app)\n🌸Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Pronto en adopción',
+    description: 'Ratona es una pequeña luchadora de 2.5 meses que superó su grave infección ocular tras un largo tratamiento. ¡Felizmente adoptada con su familia definitiva! 🐭❤️',
+    story: '🎉 ¡FINAL FELIZ PARA RATONA! 🐭❤️\nRatona ya disfruta de su hogar definitivo junto a su nueva familia.\n\nA principios de octubre, aceptamos el caso de Ratona de manera urgente ya que la recogieron de la calle con una infección ocular en ambos ojos que le provocaba una ulceración corneal y ni siquiera podía parpadear de las dimensiones que presentaba 💔 Una bebé de un mes y medio afectada tan agresivamente por el herpes virus en ambos ojos (los traía opacos, solo veía sombras) si no se trataba de inmediato, corríamos el riesgo de tener que enucleárselos (sellarlos) y que ella se quedase ciega de por vida.\n\nEsta bebé ha demostrado ser toda una luchadora: recibió el alta veterinaria con todo su protocolo al día y por fin ha encontrado la familia que tanto merecía 🎉🎉🎉\n\nSexo: hembra♀️\nEdad: 2.5 meses\nDesparasitación: completa\nTest FELV FIV: negativa\nVacunas: sí \nChip: sí',
+    status: 'Adoptada',
     medicalStatus: {
       deworming: 'Sí',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
-      microchip: 'Pte',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
+      microchip: 'Sí',
       sterilization: 'Pte'
     }
   },
@@ -784,8 +784,6 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     description: 'Bellota es la más tímida de las dos hermanitas rescatadas junto a Trufa (2 meses). Proviene de una colonia cerrada con CES y está adaptándose en su casa de acogida. ¡Próximamente en adopción!',
     story: 'Bellota próximamente en adopción 🐿️🤎\n\nCon la retirada de Trufa y Bellota de su colonia y después de haber hecho CES a las dos hembras que faltaban, podemos decir que dicha colonia queda completamente cerrada sin más celos, camadas indeseadas y con mucha tranquilidad para los gatos adultos ferales que la componen☺️\n\nAmbas hermanitas han llegado siendo bastante reacias al contacto humano y con un poquito de susto🥹 Sin embargo, llevan solo un par de días en una casa de acogida y ya se notan muchos avances, es cuestión de tiempo, paciencia y mimos, muchos mimos 😻\n\nEn el caso de Bellota, es la más tímida de las dos. Cada pasito que da, se celebra como un gran logro. Ya hemos conseguido que se anime a pasear por la habitación siguiendo a su hermanita, estamos seguras de que pronto hará click✨ \n\nEn cuanto acaben su cuarentena y finalicen su protocolo veterinario estarán en adopción. Por ahora, porfi porfi porfi, necesitamos una ayudita para poder abonar su manutención y facturas veterinarias 🙏🏻 ¿Nos echas una pata?\n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️\n\nSexo: hembra ♀️ \nEdad: 2 meses\nDesparasitación: completa \nTest FELV FIV: pdte\nVacunas: pdte \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🤎PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🤎Bizum: 04872 (sección donativos de la app)\n🤎Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
     status: 'Pronto en adopción',
-    bondedWithId: '40',
-    isJointAdoption: true,
     medicalStatus: {
       deworming: 'Sí',
       felvFiv: 'Pte',
@@ -806,8 +804,6 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     description: 'Trufa es la más extrovertida y curiosa de las dos hermanitas rescatadas junto a Bellota (2 meses). Proviene de una colonia cerrada con CES y está adaptándose en su casa de acogida. ¡Próximamente en adopción!',
     story: 'Trufa próximamente en adopción 🍄❤️\n\nCon la retirada de Trufa y Bellota de su colonia y después de haber hecho CES a las dos hembras que faltaban, podemos decir que dicha colonia queda completamente cerrada sin más celos, camadas indeseadas y con mucha tranquilidad para los gatos adultos ferales que la componen☺️\n\nAmbas hermanitas han llegado siendo bastante reacias al contacto humano y con un poquito de susto🥹 Sin embargo, llevan solo un par de días en una casa de acogida y ya se notan muchos avances, es cuestión de tiempo, paciencia y mimos, muchos mimos 😻\n\nEn el caso de Trufa, es la más extrovertida y curiosa de las dos. Cada día da un pasito nuevo y se anima a explorar y jugar delante de nosotras. Va marcando camino y, gracias a eso, Bellota se anima a imitar sus pasos y poco a poco empieza a dejarse querer ✨ \n\nEn cuanto acaben su cuarentena y finalicen su protocolo veterinario estarán en adopción. Por ahora, porfi porfi porfi, necesitamos una ayudita para poder abonar su manutención y facturas veterinarias 🙏🏻 ¿Nos echas una pata?\n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️\n\nSexo: hembra ♀️ \nEdad: 2 meses\nDesparasitación: completa \nTest FELV FIV: pdte\nVacunas: pdte \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🍄PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🍄Bizum: 04872 (sección donativos de la app)\n🍄Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
     status: 'Pronto en adopción',
-    bondedWithId: '39',
-    isJointAdoption: true,
     medicalStatus: {
       deworming: 'Sí',
       felvFiv: 'Pte',
@@ -817,21 +813,19 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     }
   },
   {
-    id: '41',
-    name: 'Roma',
+    id: '43',
+    name: 'Carbonara',
     species: 'Gato',
-    breed: 'Común Europeo',
-    age: 'Por confirmar',
+    breed: 'Común Europeo / Capa: Blanco/Atigrado',
+    age: '1.5 meses',
     gender: 'Hembra',
-    size: 'Por confirmar',
-    imageUrl: ROMA_MYSTERY_IMAGE,
-    description: 'Roma es una hembra que forma un dúo inseparable junto a Remo. Ambos suben desde Sevilla y estarán próximamente en adopción. ¡Iremos informando muy pronto!',
-    story: '¡Os presentamos a Roma! 🐾✨\n\nRoma forma junto a su compañero Remo un nuevo caso de adopción conjunta obligatoria. Ambos suben desde Sevilla rumbo a Madrid bajo la tutela de APA Myanimalsm.\n\n🤫 ¡Próximamente en adopción!\nPor ahora están subiendo desde Sevilla y muy pronto iremos compartiendo sus fotos, su historia completa y toda la información sobre su evolución y protocolo veterinario.\n\n⚠️ Adopción conjunta obligatoria: Roma y Remo son un dúo inseparable y buscarán juntos su futuro hogar.\n\nSexo: hembra ♀️\nOrigen: Sevilla\nEstado: próximamente en adopción\n\nSi quieres ayudarnos con los gastos de su viaje y sus primeros cuidados veterinarios, puedes colaborar mediante:\n💌 PayPal: myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n💌 Bizum: 04872 (sección donativos de la app)\n💌 Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    size: 'Cachorro',
+    imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/IMG20261129143335%7E2.jpg',
+    description: 'Carbonara es una bebé de 1.5 meses rescatada tras una tormenta en un pueblo de Toledo. Es un cachito de pan súper agradecida y puro amor. ¡Próximamente en adopción!',
+    story: 'Ha sido la última entrada en la familia Myanimalsm. Carbonara apareció hace tan solo unos días empapada tras una de las tormentas grandes en un pueblo de Toledo. El cuerpo de su hermanito estaba al lado, sin vida 💔 no llegamos a tiempo... La familia que la encontró no dudo ni un momento en meterla en casa y una vez a salvo pedir ayuda.\n\nTan solo unas horas después, la gatita estaba con nosotros. Plagada de parásitos, ácaros y super débil de no haber comido en bastante tiempo. \nUna vez con la tripa llena, un primer lavado y una mantita térmica para mantener su calor corporal, hemos visto que Carbonara es un cachito de pan y puro puro amor. Es una bebé súper agradecida ❤️🩹 Bienvenida a la familia ✨\n\nAún es muy pronto para adelantarnos. En cuanto acabe su cuarentena y finalice su protocolo veterinario estará en adopción. Por ahora, porfi porfi, necesitamos una ayudita para poder abonar su manutención y facturas veterinarias. ¿Nos echas una pata? 🐾\n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta con otros gatitos de la asociación o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️\n\nSexo: hembra ♀️ \nEdad: 1.5 meses\nDesparasitación: completa \nTest FELV FIV: pte\nVacunas: pte\nChip: pte\n\nPuedes ayudarnos con sus gastos mediante:\n🤎PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🤎Bizum: 04872 (sección donativos de la app)\n🤎Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
     status: 'Pronto en adopción',
-    bondedWithId: '42',
-    isJointAdoption: true,
     medicalStatus: {
-      deworming: 'Pte',
+      deworming: 'Sí',
       felvFiv: 'Pte',
       vaccination: 'Pte',
       microchip: 'Pte',
@@ -839,24 +833,22 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     }
   },
   {
-    id: '42',
-    name: 'Remo',
+    id: '44',
+    name: 'Michigan',
     species: 'Gato',
     breed: 'Común Europeo',
-    age: 'Por confirmar',
+    age: '2.5 meses',
     gender: 'Macho',
-    size: 'Por confirmar',
-    imageUrl: REMO_MYSTERY_IMAGE,
-    description: 'Remo es un macho que forma un dúo inseparable junto a Roma. Ambos suben desde Sevilla y estarán próximamente en adopción. ¡Iremos informando muy pronto!',
-    story: '¡Os presentamos a Remo! 🐾✨\n\nRemo forma junto a su compañera Roma un nuevo caso de adopción conjunta obligatoria. Ambos suben desde Sevilla rumbo a Madrid bajo la tutela de APA Myanimalsm.\n\n🤫 ¡Próximamente en adopción!\nPor ahora están subiendo desde Sevilla y muy pronto iremos compartiendo sus fotos, su historia completa y toda la información sobre su evolución y protocolo veterinario.\n\n⚠️ Adopción conjunta obligatoria: Remo y Roma son un dúo inseparable y buscarán juntos su futuro hogar.\n\nSexo: macho ♂️\nOrigen: Sevilla\nEstado: próximamente en adopción\n\nSi quieres ayudarnos con los gastos de su viaje y sus primeros cuidados veterinarios, puedes colaborar mediante:\n💌 PayPal: myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n💌 Bizum: 04872 (sección donativos de la app)\n💌 Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Pronto en adopción',
-    bondedWithId: '41',
-    isJointAdoption: true,
+    size: 'Cachorro',
+    imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/IMG20261128110718.jpg',
+    description: 'Este mapachito de 2.5 meses es un motorcito de ronroneos súper cariñoso que adora estar encima de ti todo el día. ¡Felizmente adoptado con su familia definitiva! 🏙️❤️',
+    story: '🎉 ¡FINAL FELIZ PARA MICHIGAN! 🏙️❤️\nMichigan ya disfruta de su hogar definitivo junto a su nueva familia.\n\nEste mapachito tan solo llevaba una semana con nosotras. Nació en el porche de una vivienda pero sus alimentadores lo metieron en casa, tanto a él como a su hermana y su mami. La mami ya fue esterilizada, aplicándose el método CES y su hermanita ya encontró un hogar. ¡¡Y ahora le ha tocado a él!!\n\nPasó por el veterinario para hacer todo el chequeo y protocolo: test negativo, desparasitado, vacunado y con microchip.\n\nEl carácter de este gato es todo un espectáculo. Apenas necesita adaptación al cambiar a un nuevo hogar, adora a todo el mundo desde el minuto uno y aunque está como un cencerro (como buen michi bebé) es un auténtico motorcito de ronroneos, adora estar encima de ti todo el día y no quitarte ojo allá donde vayas.\n\nSexo: macho ♂️ \nEdad: 2.5 meses\nDesparasitación: completa \nTest FELV FIV: negativo \nVacunas: sí \nChip: sí',
+    status: 'Adoptado',
     medicalStatus: {
-      deworming: 'Pte',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
-      microchip: 'Pte',
+      deworming: 'Sí',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
+      microchip: 'Sí',
       sterilization: 'Pte'
     }
   }
