@@ -10,7 +10,7 @@ export interface MedicalStatus {
   sterilization: MedicalStatusValue; // Esterilización
 }
 
-export type AnimalStatus = 'En Adopción' | 'Reservado' | 'Reservada' | 'En residencia' | 'Busca acogida urgente' | 'Pronto en adopción' | 'Pendiente de Adopción' | 'Adoptado' | 'Adoptada';
+export type AnimalStatus = 'En Adopción' | 'Reservado' | 'Reservada' | 'En residencia' | 'Busca acogida urgente' | 'Pronto en adopción' | 'En recuperación' | 'Estado Crítico' | 'Pendiente de Adopción' | 'Adoptado' | 'Adoptada';
 
 export interface Animal {
   id: string;
@@ -29,6 +29,7 @@ export interface Animal {
   secondaryStatuses?: AnimalStatus[];
   medicalStatus?: MedicalStatus; // Optional, mainly for cats
   updates?: { date: string; content: string }[];
+  galleryImages?: { url: string; caption?: string }[];
   bondedWithId?: string; // ID del compañero inseparable
   isJointAdoption?: boolean; // Marca si es adopción conjunta obligatoria
 }

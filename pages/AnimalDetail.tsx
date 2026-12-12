@@ -186,6 +186,28 @@ export const AnimalDetail: React.FC = () => {
               <p className="text-stone-600 dark:text-stone-300 text-base leading-relaxed whitespace-pre-line">
                 {animal.story}
               </p>
+
+              {animal.galleryImages && animal.galleryImages.length > 0 && (
+                <div className="mt-6 space-y-4">
+                  {animal.galleryImages.map((img, idx) => (
+                    <figure
+                      key={idx}
+                      className="rounded-2xl overflow-hidden border border-stone-200/80 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/60 shadow-sm"
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.caption || `${animal.name} foto ${idx + 1}`}
+                        className="w-full h-auto max-h-[540px] object-contain mx-auto"
+                      />
+                      {img.caption && (
+                        <figcaption className="px-4 py-2.5 text-center text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-300 border-t border-stone-200/60 dark:border-stone-700/60">
+                          {img.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              )}
             </div>
 
             {animal.updates && animal.updates.length > 0 && (
@@ -237,6 +259,25 @@ export const AnimalDetail: React.FC = () => {
                  >
                    <Heart size={20} className="text-accent" />
                    Apadrinar o Colaborar
+                 </Link>
+               </div>
+            ) : animal.status === 'Estado Crítico' || animal.status === 'En recuperación' ? (
+               <div className="mt-auto flex flex-col gap-3">
+                 <div className="p-6 bg-rose-50/70 dark:bg-rose-950/20 rounded-2xl border border-rose-200/80 dark:border-rose-900/40 text-center">
+                    <p className="text-lg font-serif font-bold text-rose-700 dark:text-rose-300 flex items-center justify-center gap-2">
+                       <Stethoscope size={20} />
+                       {animal.status}
+                    </p>
+                    <p className="text-stone-600 dark:text-stone-400 text-sm mt-1">
+                       Por ahora se encuentra en recuperación y en estado crítico, publicaremos próximamente sus novedades.
+                    </p>
+                 </div>
+                 <Link 
+                   to="/donar"
+                   className="w-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 text-center py-4 rounded-2xl font-bold text-base md:text-lg transition-all active:scale-95 flex items-center justify-center gap-2"
+                 >
+                   <Heart size={20} className="text-accent" />
+                   Ayudar con sus gastos veterinarios
                  </Link>
                </div>
             ) : (

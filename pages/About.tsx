@@ -37,7 +37,7 @@ export const About: React.FC = () => {
 
         <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-800 dark:text-stone-100 mb-12 text-center">Nuestro Equipo</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {TEAM_MEMBERS.map((member) => (
             <div key={member.id} className="bg-stone-50 dark:bg-stone-800 rounded-2xl p-6 text-center hover:shadow-lg transition-all border border-stone-100 dark:border-stone-700">
               <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white dark:border-stone-700 shadow-md">

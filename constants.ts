@@ -1,5 +1,5 @@
 import { Animal, TeamMember, DonationMethod } from './types';
-import { RATONA_MYSTERY_IMAGE } from './data/mysteryCat';
+import { RATONA_MYSTERY_IMAGE, MULAN_MYSTERY_IMAGE, MUSHU_MYSTERY_IMAGE } from './data/mysteryCat';
 
 export const ANIMALS: Animal[] = [
   {
@@ -776,18 +776,26 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     id: '39',
     name: 'Bellota',
     species: 'Gato',
-    breed: 'Común Europeo',
-    age: '2 meses',
+    breed: 'Común Europeo / Capa: Atigrada marrón',
+    age: '3 meses',
     gender: 'Hembra',
     size: 'Cachorro',
     imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/Screenshot_2026-11-13-13-15-40-94_1c337646f29875672b5a61192b9010f9.jpg',
-    description: 'Bellota es la más tímida de las dos hermanitas rescatadas junto a Trufa (2 meses). Proviene de una colonia cerrada con CES y está adaptándose en su casa de acogida. ¡Próximamente en adopción!',
-    story: 'Bellota próximamente en adopción 🐿️🤎\n\nCon la retirada de Trufa y Bellota de su colonia y después de haber hecho CES a las dos hembras que faltaban, podemos decir que dicha colonia queda completamente cerrada sin más celos, camadas indeseadas y con mucha tranquilidad para los gatos adultos ferales que la componen☺️\n\nAmbas hermanitas han llegado siendo bastante reacias al contacto humano y con un poquito de susto🥹 Sin embargo, llevan solo un par de días en una casa de acogida y ya se notan muchos avances, es cuestión de tiempo, paciencia y mimos, muchos mimos 😻\n\nEn el caso de Bellota, es la más tímida de las dos. Cada pasito que da, se celebra como un gran logro. Ya hemos conseguido que se anime a pasear por la habitación siguiendo a su hermanita, estamos seguras de que pronto hará click✨ \n\nEn cuanto acaben su cuarentena y finalicen su protocolo veterinario estarán en adopción. Por ahora, porfi porfi porfi, necesitamos una ayudita para poder abonar su manutención y facturas veterinarias 🙏🏻 ¿Nos echas una pata?\n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️\n\nSexo: hembra ♀️ \nEdad: 2 meses\nDesparasitación: completa \nTest FELV FIV: pdte\nVacunas: pdte \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🤎PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🤎Bizum: 04872 (sección donativos de la app)\n🤎Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Pronto en adopción',
+    description: 'Bellota (atigrada marrón, 3 meses) convive genial en casa siguiendo a su hermana Trufa y necesita una familia que respete su espacio y su ritmo. Adopción conjunta con Trufa.',
+    story: 'Bellota (atigrada marrón) en adopción conjunta con Trufa (atigrada blanca)🍄🐿️\n\nTrufa y Bellota eran las dos últimas bebés que faltaban por sacar de su colonia, afortunadamente, conseguimos cogerlas antes de que llegase este frío 🤞🏻Ambas hermanitas llegaron siendo bastante reacias al contacto humano porque en la colonia pocas veces se dejaron ver ante la presencia de sus alimentadoras, por lo que la llegada a su casa de acogida fue bastante chocante para ellas. \n\nBellota siempre va siguiendo los pasos de su hermana Trufa, confía plenamente en ella y la imita en el día a día. Gracias a que Trufa empezó a mostrarse más sociable y cariñosa con nosotras, Bellota también comenzó a animarse a interactuar🩷 Ahora bien, queremos dejar muy claro que Bellota, a día de hoy, es una gatita que convive perfectamente con las personas pero NO tolera el contacto directo. Es decir, ella juega con nosotras, se duerme incluso al lado de ti, acepta que le des chuches o churus directamente, pero NO tolera el contacto directo en forma de caricias o mimos. \n\nHemos trabajado muchísimo con ella, hace un mes era impensable que pudiera estar en el punto donde está hoy. No hay que presionar ni esperar que se comporte como un gato manta porque no todos los son y no pasa absolutamente nada. Bellota es súper feliz conviviendo con su hermanita y con personas que respeten sus límites, de hecho, su futura familia deberá comprender que, a diferencia de Trufa (que se deshará en mimos cuando coja confianza), Bellota solo necesita espacio y poco a poco se irá abriendo al ritmo que ella quiera y hasta donde ella quiera ❤️🩹\n\nPor este motivo, queremos intentar que se vayan juntitas porque están muy conectadas, entre ellas se entienden a la perfección y se ayudan para superar sus miedos. ¿Quién se anima a darles un hogar antes de Navidad?🎄💫\n\nSexo: hembras ♀️ \nEdad: 3 meses\nDesparasitación: completa \nTest FELV FIV: si, negativas\nVacunas: trivalente \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🐣PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🐣Bizum: 04872 (sección donativos de la app)\n🐣Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'En Adopción',
+    bondedWithId: '40',
+    isJointAdoption: true,
+    galleryImages: [
+      {
+        url: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/Screenshot_2026-12-11-17-18-47-08_1c337646f29875672b5a61192b9010f9.jpg',
+        caption: 'Bellota y Trufa juntas 🍄🐿️'
+      }
+    ],
     medicalStatus: {
       deworming: 'Sí',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
       microchip: 'Sí',
       sterilization: 'Pte'
     }
@@ -796,18 +804,26 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     id: '40',
     name: 'Trufa',
     species: 'Gato',
-    breed: 'Común Europeo',
-    age: '2 meses',
+    breed: 'Común Europeo / Capa: Atigrada blanca',
+    age: '3 meses',
     gender: 'Hembra',
     size: 'Cachorro',
     imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/Screenshot_2026-11-13-13-18-20-77_1c337646f29875672b5a61192b9010f9.jpg',
-    description: 'Trufa es la más extrovertida y curiosa de las dos hermanitas rescatadas junto a Bellota (2 meses). Proviene de una colonia cerrada con CES y está adaptándose en su casa de acogida. ¡Próximamente en adopción!',
-    story: 'Trufa próximamente en adopción 🍄❤️\n\nCon la retirada de Trufa y Bellota de su colonia y después de haber hecho CES a las dos hembras que faltaban, podemos decir que dicha colonia queda completamente cerrada sin más celos, camadas indeseadas y con mucha tranquilidad para los gatos adultos ferales que la componen☺️\n\nAmbas hermanitas han llegado siendo bastante reacias al contacto humano y con un poquito de susto🥹 Sin embargo, llevan solo un par de días en una casa de acogida y ya se notan muchos avances, es cuestión de tiempo, paciencia y mimos, muchos mimos 😻\n\nEn el caso de Trufa, es la más extrovertida y curiosa de las dos. Cada día da un pasito nuevo y se anima a explorar y jugar delante de nosotras. Va marcando camino y, gracias a eso, Bellota se anima a imitar sus pasos y poco a poco empieza a dejarse querer ✨ \n\nEn cuanto acaben su cuarentena y finalicen su protocolo veterinario estarán en adopción. Por ahora, porfi porfi porfi, necesitamos una ayudita para poder abonar su manutención y facturas veterinarias 🙏🏻 ¿Nos echas una pata?\n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️\n\nSexo: hembra ♀️ \nEdad: 2 meses\nDesparasitación: completa \nTest FELV FIV: pdte\nVacunas: pdte \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🍄PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🍄Bizum: 04872 (sección donativos de la app)\n🍄Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Pronto en adopción',
+    description: 'Trufita (atigrada blanca, 3 meses) es una loquita juguetona, curiosa y mimosa que duerme encima de sus humanos. Busca hogar en adopción conjunta con su hermanita inseparable Bellota.',
+    story: 'Trufa (atigrada blanca) en adopción conjunta con Bellota (atigrada marrón)🍄🐿️\n\nTrufa y Bellota eran las dos últimas bebés que faltaban por sacar de su colonia, afortunadamente, conseguimos cogerlas antes de que llegase este frío 🤞🏻Ambas hermanitas llegaron siendo bastante reacias al contacto humano porque en la colonia pocas veces se dejaron ver ante la presencia de sus alimentadoras, por lo que la llegada a su casa de acogida fue bastante chocante para ellas. \n\nDesde el primer momento, Trufa mostró su lado más extrovertido. La curiosidad y su interés por explorar todo lo nuevo hizo que poco a poco se animara a confiar en nosotras 🩷 Gracias a su carácter y a que ha ido marcando camino, su hermanita Bellota la tiene como referente y poco a poco también empezó a relajarse y a convivir con personas en un hogar sin miedos 🥹\n\nTrufita es una loquita juguetona, ya duerme encima de nosotras, se deja mimar, es súper apta con otros gatos y, aunque de primeras es tímida, le puede la curiosidad y su instinto de socializar, por lo que tarda bien poco en hacer amiguitos💫 \n\nQueremos intentar que se vayan juntitas porque están muy conectadas, entre ellas se entienden a la perfección y se ayudan para superar sus miedos. ¿Quién se anima a darles un hogar antes de Navidad?🎄😍\n\nSexo: hembras ♀️ \nEdad: 3 meses\nDesparasitación: completa \nTest FELV FIV: si, negativas\nVacunas: trivalente \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🐣PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🐣Bizum: 04872 (sección donativos de la app)\n🐣Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'En Adopción',
+    bondedWithId: '39',
+    isJointAdoption: true,
+    galleryImages: [
+      {
+        url: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/Screenshot_2026-12-11-17-18-47-08_1c337646f29875672b5a61192b9010f9.jpg',
+        caption: 'Bellota y Trufa juntas 🍄🐿️'
+      }
+    ],
     medicalStatus: {
       deworming: 'Sí',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
       microchip: 'Sí',
       sterilization: 'Pte'
     }
@@ -851,6 +867,59 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
       microchip: 'Sí',
       sterilization: 'Pte'
     }
+  },
+  {
+    id: '45',
+    name: 'Rúcula',
+    species: 'Gato',
+    breed: 'Común Europeo / Capa: Atigrado gris',
+    age: '4 meses',
+    gender: 'Hembra',
+    size: 'Cachorro',
+    imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/VID20261210220005_exported_0.jpg',
+    description: 'Rúcula fue rescatada en estado crítico en un portal e ingresada de urgencia en el hospital veterinario. Por ahora se encuentra en recuperación y en estado crítico, publicaremos próximamente sus novedades.',
+    story: '⚠️ACTUALIZACIÓN - Hemos recaudado los 995€ en 24h - ❤️ GRACIAS DE CORAZÓN ❤️ \n\nComo ya sabéis, empezamos el mes con el caso de Rúcula. Una hembra de no más de 3 meses, en estado grave, dejándose mor1r en un portal.\n\nAunque para muchas personas podría calificarse como un buen marrón, nosotras ni lo pensamos. Unas horas después ya estaba en una casa de acogida. Sinceramente, sabíamos que se trataba de otro reto. La pobre gatita estaba deshidratada, caquexiaca, con diarreas horribles y se iba apagando, por lo que de cabeza fue ingresada de urgencia 🚨\n\nHoy es su tercer día ingresada en el hospital veterinario. Están consiguiendo estabilizarla, lo peor es la anemia que arrastra, sus diarreas y todos los parásitos que está poco a poco eliminando. Todo esto provoca que siga al límite y necesite observación 24h.\n\nHoy hemos ido a verla.\nElla ni siquiera nos conoce, solo tuvo unas horas de contacto con nosotras, pero confía muchísimo, se ha relajado un montón al vernos.\n\nEste tipo de casos nos rompen el alma, son muchos años en este mundo, pero es imposible acostumbrarse a tanto dolor. De hecho, cada vez duele más. Es increíble que sigan pasando este tipo de situaciones. Para que Rúcula llegase a este estado, seguramente, muchas personas la vieron antes, pero NADIE hizo nada 💔\nNingún animal merece llegar a este punto, ningún animal debería pasar por tanto dolor.\n\nLa deuda actualizada hasta el día de hoy es de 995€. Un buen golpe de realidad y, de verdad, no podemos solas. Era esto o dejar que se apagara.\n\nVamos a por todas, vamos a conseguirlo, ¡ayúdanos a ayudarla! Porfi, porfi, porfi, por Rúcula.\n\nPuedes ayudarnos con sus gastos mediante:\n🐾PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🐾Bizum: 04872 (sección donativos de la app)\n🐾Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'Estado Crítico'
+  },
+  {
+    id: '46',
+    name: 'Mulán',
+    species: 'Gato',
+    breed: 'Común Europeo',
+    age: 'Por confirmar',
+    gender: 'Hembra',
+    size: 'Por confirmar',
+    imageUrl: MULAN_MYSTERY_IMAGE,
+    description: 'Mulán es una gatita hembra que ha llegado junto a su hermano Mushu a la familia Myanimalsm. ¡Pronto contaremos su historia y añadiremos sus fotos!',
+    story: '¡Os presentamos a Mulán! 🐾✨\n\nMulán ha llegado junto a su hermano Mushu a la familia de APA Myanimalsm.\n\n🤫 ¡Próximamente en adopción!\nMuy pronto contaremos su historia completa, añadiremos sus fotos y os iremos informando sobre su evolución y su protocolo veterinario.\n\nSexo: hembra ♀️\nEstado: próximamente en adopción\n\nSi quieres ayudarnos con su manutención y primeros gastos veterinarios, puedes colaborar mediante:\n💌 PayPal: myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n💌 Bizum: 04872 (sección donativos de la app)\n💌 Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'Pronto en adopción',
+    medicalStatus: {
+      deworming: 'Pte',
+      felvFiv: 'Pte',
+      vaccination: 'Pte',
+      microchip: 'Pte',
+      sterilization: 'Pte'
+    }
+  },
+  {
+    id: '47',
+    name: 'Mushu',
+    species: 'Gato',
+    breed: 'Común Europeo',
+    age: 'Por confirmar',
+    gender: 'Macho',
+    size: 'Por confirmar',
+    imageUrl: MUSHU_MYSTERY_IMAGE,
+    description: 'Mushu es un gatito macho que ha llegado junto a su hermana Mulán a la familia Myanimalsm. ¡Pronto contaremos su historia y añadiremos sus fotos!',
+    story: '¡Os presentamos a Mushu! 🐾✨\n\nMushu ha llegado junto a su hermana Mulán a la familia de APA Myanimalsm.\n\n🤫 ¡Próximamente en adopción!\nMuy pronto contaremos su historia completa, añadiremos sus fotos y os iremos informando sobre su evolución y su protocolo veterinario.\n\nSexo: macho ♂️\nEstado: próximamente en adopción\n\nSi quieres ayudarnos con su manutención y primeros gastos veterinarios, puedes colaborar mediante:\n💌 PayPal: myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n💌 Bizum: 04872 (sección donativos de la app)\n💌 Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'Pronto en adopción',
+    medicalStatus: {
+      deworming: 'Pte',
+      felvFiv: 'Pte',
+      vaccination: 'Pte',
+      microchip: 'Pte',
+      sterilization: 'Pte'
+    }
   }
 ];
 
@@ -865,16 +934,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: '2',
     name: 'Reyes',
-    role: 'Vicepresidenta',
+    role: 'Vicepresidenta y Secretaria',
     imageUrl: 'https://raw.githubusercontent.com/CColladoR/apa/refs/heads/main/Reyes.jpg',
     bio: 'No concibo un hogar sin un gato ronroneando cerca. Mi labor en la asociación me permite dar todo de mí por ellos, encontrando en la protección animal un refugio frente a lo peor de la sociedad. Estoy orgullosa de formar parte de este equipo imparable que salva cada vez más vidas.'
-  },
-  {
-    id: '3',
-    name: 'Angelines',
-    role: 'Secretaria',
-    imageUrl: 'https://raw.githubusercontent.com/CColladoR/apa/refs/heads/main/Angelines.jpg',
-    bio: 'Especialista en rescates complejos, desde alcantarillas hasta ríos, mi pasión por los animales es mi motor diario. He dedicado años a aprender sobre capturas y socialización porque mi compromiso con ellos no tiene límites. Siempre digo lo mismo: aunque yo trabaje para salvarlos, al final son ellos quienes siempre me salvan a mí.'
   },
   {
     id: '4',

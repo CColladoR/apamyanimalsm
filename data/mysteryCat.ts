@@ -8,7 +8,7 @@ export const createMysteryCatImage = (name: string, note = 'Próximamente en ado
   const isBrava = name.toLowerCase().includes('brava');
   const isAlioli = name.toLowerCase().includes('alioli');
   const isWhite = name.toLowerCase().includes('daiquiri') || name.toLowerCase().includes('daikiri') || name.toLowerCase().includes('malib') || name.toLowerCase() === 'ron' || name.toLowerCase().includes('blanca') || name.toLowerCase().includes('blanco') || name.toLowerCase().includes('aurora') || name.toLowerCase().includes('bambi');
-  const isBlack = name.toLowerCase().includes('negra') || name.toLowerCase().includes('negro') || name.toLowerCase().includes('ariel');
+  const isBlack = name.toLowerCase().includes('negra') || name.toLowerCase().includes('negro') || name.toLowerCase().includes('ariel') || name.toLowerCase().includes('sin nombre') || name.toLowerCase().includes('rúcula') || name.toLowerCase().includes('rucula');
   const isBebita1 = name.toLowerCase().includes('bebita 1') || name.toLowerCase().includes('bebé 1') || name.toLowerCase().includes('bellota');
   const isBebita2 = name.toLowerCase().includes('bebita 2') || name.toLowerCase().includes('bebé 2') || name.toLowerCase().includes('trufa');
   const isRatona = name.toLowerCase().includes('ratona');
@@ -143,7 +143,7 @@ export const createMysteryCatImage = (name: string, note = 'Próximamente en ado
   <g transform="translate(400, 155)" filter="url(#softBadgeShadow)">
     <rect x="-105" y="-16" width="210" height="32" rx="16" fill="#fdfbf7" stroke="#e7dac7" stroke-width="1.2"/>
     <text x="0" y="5" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#92400e" text-anchor="middle">
-      ${note.toLowerCase().includes('en adopción') && !note.toLowerCase().includes('próximamente') ? '🐾 EN ADOPCIÓN' : '✨ NUEVA LLEGADA'}
+      ${note.toLowerCase().includes('recuperación') ? '❤️‍🩹 EN RECUPERACIÓN' : note.toLowerCase().includes('en adopción') && !note.toLowerCase().includes('próximamente') ? '🐾 EN ADOPCIÓN' : '✨ NUEVA LLEGADA'}
     </text>
   </g>
 
@@ -193,4 +193,8 @@ export const BELLOTA_MYSTERY_IMAGE = createMysteryCatImage('Bellota', 'Próximam
 export const TRUFA_MYSTERY_IMAGE = createMysteryCatImage('Trufa', 'Próximamente');
 export const CARBONARA_MYSTERY_IMAGE = createMysteryCatImage('Carbonara', 'Próximamente');
 export const MICHIGAN_MYSTERY_IMAGE = createMysteryCatImage('Michigan', 'Próximamente');
+export const SIN_NOMBRE_GRIS_MYSTERY_IMAGE = createMysteryCatImage('Sin nombre aún', 'En recuperación');
+export const RUCULA_MYSTERY_IMAGE = createMysteryCatImage('Rúcula', 'En recuperación');
+export const MULAN_MYSTERY_IMAGE = createMysteryCatImage('Mulán', 'Próximamente');
+export const MUSHU_MYSTERY_IMAGE = createMysteryCatImage('Mushu', 'Próximamente');
 export const MYSTERY_CAT_IMAGE = NIKKI_MYSTERY_IMAGE;

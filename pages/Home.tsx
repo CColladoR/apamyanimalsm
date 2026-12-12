@@ -112,9 +112,11 @@ export const Home: React.FC = () => {
       'En Adopción': 1,
       'Busca acogida urgente': 2,
       'Pronto en adopción': 3,
-      'En residencia': 4,
-      'Reservado': 5,
-      'Reservada': 5
+      'Estado Crítico': 4,
+      'En recuperación': 4,
+      'En residencia': 5,
+      'Reservado': 6,
+      'Reservada': 6
     };
 
     const getPriority = (status: string) => priority[status] || 99;
@@ -162,6 +164,7 @@ export const Home: React.FC = () => {
     { id: 'AdopcionConjunta', label: 'Adopción conjunta 🐾', icon: Users },
     { id: 'Busca acogida urgente', label: 'Busca acogida urgente', icon: AlertCircle },
     { id: 'Pronto en adopción', label: 'Pronto en adopción', icon: Clock },
+    { id: 'Estado Crítico', label: 'Estado Crítico', icon: Activity },
     { id: 'En residencia', label: 'En residencia', icon: Building2 },
     { id: 'Reservado', label: 'Reservados', icon: Bookmark },
   ];
