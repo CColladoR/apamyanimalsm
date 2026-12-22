@@ -261,7 +261,7 @@ export const AnimalDetail: React.FC = () => {
                    Apadrinar o Colaborar
                  </Link>
                </div>
-            ) : animal.status === 'Estado Crítico' || animal.status === 'En recuperación' ? (
+            ) : animal.status === 'Crítico' || animal.status === 'En recuperación' ? (
                <div className="mt-auto flex flex-col gap-3">
                  <div className="p-6 bg-rose-50/70 dark:bg-rose-950/20 rounded-2xl border border-rose-200/80 dark:border-rose-900/40 text-center">
                     <p className="text-lg font-serif font-bold text-rose-700 dark:text-rose-300 flex items-center justify-center gap-2">

@@ -112,7 +112,7 @@ export const Home: React.FC = () => {
       'En Adopción': 1,
       'Busca acogida urgente': 2,
       'Pronto en adopción': 3,
-      'Estado Crítico': 4,
+      'Crítico': 4,
       'En recuperación': 4,
       'En residencia': 5,
       'Reservado': 6,
@@ -164,7 +164,7 @@ export const Home: React.FC = () => {
     { id: 'AdopcionConjunta', label: 'Adopción conjunta 🐾', icon: Users },
     { id: 'Busca acogida urgente', label: 'Busca acogida urgente', icon: AlertCircle },
     { id: 'Pronto en adopción', label: 'Pronto en adopción', icon: Clock },
-    { id: 'Estado Crítico', label: 'Estado Crítico', icon: Activity },
+    { id: 'Crítico', label: 'Crítico', icon: Activity },
     { id: 'En residencia', label: 'En residencia', icon: Building2 },
     { id: 'Reservado', label: 'Reservados', icon: Bookmark },
   ];

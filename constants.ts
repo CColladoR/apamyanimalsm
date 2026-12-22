@@ -1,5 +1,5 @@
 import { Animal, TeamMember, DonationMethod } from './types';
-import { RATONA_MYSTERY_IMAGE, MULAN_MYSTERY_IMAGE, MUSHU_MYSTERY_IMAGE } from './data/mysteryCat';
+import { RATONA_MYSTERY_IMAGE } from './data/mysteryCat';
 
 export const ANIMALS: Animal[] = [
   {
@@ -833,18 +833,18 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     name: 'Carbonara',
     species: 'Gato',
     breed: 'Común Europeo / Capa: Blanco/Atigrado',
-    age: '1.5 meses',
+    age: '2.5 meses',
     gender: 'Hembra',
     size: 'Cachorro',
     imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/IMG20261129143335%7E2.jpg',
-    description: 'Carbonara es una bebé de 1.5 meses rescatada tras una tormenta en un pueblo de Toledo. Es un cachito de pan súper agradecida y puro amor. ¡Próximamente en adopción!',
-    story: 'Ha sido la última entrada en la familia Myanimalsm. Carbonara apareció hace tan solo unos días empapada tras una de las tormentas grandes en un pueblo de Toledo. El cuerpo de su hermanito estaba al lado, sin vida 💔 no llegamos a tiempo... La familia que la encontró no dudo ni un momento en meterla en casa y una vez a salvo pedir ayuda.\n\nTan solo unas horas después, la gatita estaba con nosotros. Plagada de parásitos, ácaros y super débil de no haber comido en bastante tiempo. \nUna vez con la tripa llena, un primer lavado y una mantita térmica para mantener su calor corporal, hemos visto que Carbonara es un cachito de pan y puro puro amor. Es una bebé súper agradecida ❤️🩹 Bienvenida a la familia ✨\n\nAún es muy pronto para adelantarnos. En cuanto acabe su cuarentena y finalice su protocolo veterinario estará en adopción. Por ahora, porfi porfi, necesitamos una ayudita para poder abonar su manutención y facturas veterinarias. ¿Nos echas una pata? 🐾\n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta con otros gatitos de la asociación o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️\n\nSexo: hembra ♀️ \nEdad: 1.5 meses\nDesparasitación: completa \nTest FELV FIV: pte\nVacunas: pte\nChip: pte\n\nPuedes ayudarnos con sus gastos mediante:\n🤎PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🤎Bizum: 04872 (sección donativos de la app)\n🤎Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Pronto en adopción',
+    description: 'Carbonara (2.5 meses) finalizó su cuarentena y todo su protocolo veterinario tras ser rescatada de una tormenta en Toledo. Criada con dos gatos adultos, es totalmente compatible con otros michis. ¡Ya está reservada! 🤍',
+    story: 'Carbonara en adopción 🤍\n\nHace 1 mes que Carbonara apareció empapada tras una de las tormentas grandes en un pueblo de Toledo. Por desgracia su hermanito no tuvo la misma suerte y no llegamos a tiempo 💔 \n\nHoy tenemos las mejores de las noticias por esta bebé, y es que una vez finalizada su cuarentena y realizado todo el proceso veterinario, está en adopción y comenzamos a valorar familias hasta encontrar la ideal para ella.✨ \n\n⚠️ IMPORTANTE: para garantizar el crecimiento equilibrado y con referentes felinos, solo se valorarán familias que apuesten por la adopción conjunta con otros gatitos de la asociación o que ya tengan un gato en casa, no damos bebés para criarse solos ⚠️ \n\nCarbonara se ha criado con dos gatos adultos que han ayudado durante todo su proceso de adaptación y recuperación. Es totalmente compatible con otros michis. \n\nSexo: hembra ♀️ \nEdad: 2.5 meses\nDesparasitación: completa \nTest FELV FIV: negativo\nVacunas: trivalente \nChip: sí \n\nPuedes ayudarnos con sus gastos mediante:\n🤎PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🤎Bizum: 04872 (sección donativos de la app)\n🤎Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'Reservada',
     medicalStatus: {
       deworming: 'Sí',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
-      microchip: 'Pte',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
+      microchip: 'Sí',
       sterilization: 'Pte'
     }
   },
@@ -879,25 +879,25 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/VID20261210220005_exported_0.jpg',
     description: 'Rúcula fue rescatada en estado crítico en un portal e ingresada de urgencia en el hospital veterinario. Por ahora se encuentra en recuperación y en estado crítico, publicaremos próximamente sus novedades.',
     story: '⚠️ACTUALIZACIÓN - Hemos recaudado los 995€ en 24h - ❤️ GRACIAS DE CORAZÓN ❤️ \n\nComo ya sabéis, empezamos el mes con el caso de Rúcula. Una hembra de no más de 3 meses, en estado grave, dejándose mor1r en un portal.\n\nAunque para muchas personas podría calificarse como un buen marrón, nosotras ni lo pensamos. Unas horas después ya estaba en una casa de acogida. Sinceramente, sabíamos que se trataba de otro reto. La pobre gatita estaba deshidratada, caquexiaca, con diarreas horribles y se iba apagando, por lo que de cabeza fue ingresada de urgencia 🚨\n\nHoy es su tercer día ingresada en el hospital veterinario. Están consiguiendo estabilizarla, lo peor es la anemia que arrastra, sus diarreas y todos los parásitos que está poco a poco eliminando. Todo esto provoca que siga al límite y necesite observación 24h.\n\nHoy hemos ido a verla.\nElla ni siquiera nos conoce, solo tuvo unas horas de contacto con nosotras, pero confía muchísimo, se ha relajado un montón al vernos.\n\nEste tipo de casos nos rompen el alma, son muchos años en este mundo, pero es imposible acostumbrarse a tanto dolor. De hecho, cada vez duele más. Es increíble que sigan pasando este tipo de situaciones. Para que Rúcula llegase a este estado, seguramente, muchas personas la vieron antes, pero NADIE hizo nada 💔\nNingún animal merece llegar a este punto, ningún animal debería pasar por tanto dolor.\n\nLa deuda actualizada hasta el día de hoy es de 995€. Un buen golpe de realidad y, de verdad, no podemos solas. Era esto o dejar que se apagara.\n\nVamos a por todas, vamos a conseguirlo, ¡ayúdanos a ayudarla! Porfi, porfi, porfi, por Rúcula.\n\nPuedes ayudarnos con sus gastos mediante:\n🐾PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🐾Bizum: 04872 (sección donativos de la app)\n🐾Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Estado Crítico'
+    status: 'Crítico'
   },
   {
     id: '46',
     name: 'Mulán',
     species: 'Gato',
     breed: 'Común Europeo',
-    age: 'Por confirmar',
+    age: '4 meses',
     gender: 'Hembra',
-    size: 'Por confirmar',
-    imageUrl: MULAN_MYSTERY_IMAGE,
-    description: 'Mulán es una gatita hembra que ha llegado junto a su hermano Mushu a la familia Myanimalsm. ¡Pronto contaremos su historia y añadiremos sus fotos!',
-    story: '¡Os presentamos a Mulán! 🐾✨\n\nMulán ha llegado junto a su hermano Mushu a la familia de APA Myanimalsm.\n\n🤫 ¡Próximamente en adopción!\nMuy pronto contaremos su historia completa, añadiremos sus fotos y os iremos informando sobre su evolución y su protocolo veterinario.\n\nSexo: hembra ♀️\nEstado: próximamente en adopción\n\nSi quieres ayudarnos con su manutención y primeros gastos veterinarios, puedes colaborar mediante:\n💌 PayPal: myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n💌 Bizum: 04872 (sección donativos de la app)\n💌 Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    size: 'Cachorro',
+    imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/Screenshot_2026-12-22-16-40-59-70_1c337646f29875672b5a61192b9010f9.jpg',
+    description: 'Mulán (4 meses) viene de Guadalajara junto a Mushu y trabaja poco a poco su confianza con mucho cariño y paciencia. Ya tiene su protocolo veterinario al día. ¡Próximamente en adopción!',
+    story: 'Mulán próximamente en adopción🐼\n\nMulán viene de Guadalajara, su alimentadora y rescatista está haciendo CES en su colonia y ella junto con Mushu entraron en la jaula trampa. Siendo tan pequeñitos y habiendo una mínima posibilidad de poder socializarlos, decidió sacarlos de allí para intentar buscarles una vida mejor 💖\n\nUna vez cumplida su cuarentena y habiendo iniciado el protocolo veterinario de ambos, nos pidió ayuda para que los tutelásemos y así poder gestionar sus futuras adopciones responsables✨ De modo que, desde hace unas semanitas, Mulán y Mushu forman parte de Apa Myanimalsm 😻\n\nA diferencia de Mushu, Mulán trae un cuadro de estrés que poco a poco vamos trabajando. A día de hoy tiene un carácter semiferal, por lo que necesitamos más tiempo para que termine confiando y conviviendo tranquila con personas. Es cierto que estamos notando mini avances, cada día está un poquito más suelta y dependiendo de qué situaciones, se deja hasta acariciar❤️. El problema es que el estrés/ansiedad en gatos a veces provoca un lamido/rascado excesivo y el arrancarse pelitos de algunas zonas y Mulán venía con muchas lesiones del estilo. Vamos poco a poco, no hay prisa, lo que ella necesite.\n\nMientras tanto, necesitamos madrinas o una patita para cubrir sus gastos, anímate y colabora🙏🏻\n\nSexo: hembra♀️\nEdad: 4 meses\nDesparasitación: completa\nTest FELV FIV: negativo\nVacuna: trivalente\nChip: sí\n\nPuedes ayudarnos con sus gastos mediante:\n🐼PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🐼Bizum: 04872 (sección donativos de la app)\n🐼Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
     status: 'Pronto en adopción',
     medicalStatus: {
-      deworming: 'Pte',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
-      microchip: 'Pte',
+      deworming: 'Sí',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
+      microchip: 'Sí',
       sterilization: 'Pte'
     }
   },
@@ -906,18 +906,18 @@ Esto es un pacto entre ella y Apa Myanimalsm, no vamos a dejarla sola y el reto 
     name: 'Mushu',
     species: 'Gato',
     breed: 'Común Europeo',
-    age: 'Por confirmar',
+    age: '4.5 meses',
     gender: 'Macho',
-    size: 'Por confirmar',
-    imageUrl: MUSHU_MYSTERY_IMAGE,
-    description: 'Mushu es un gatito macho que ha llegado junto a su hermana Mulán a la familia Myanimalsm. ¡Pronto contaremos su historia y añadiremos sus fotos!',
-    story: '¡Os presentamos a Mushu! 🐾✨\n\nMushu ha llegado junto a su hermana Mulán a la familia de APA Myanimalsm.\n\n🤫 ¡Próximamente en adopción!\nMuy pronto contaremos su historia completa, añadiremos sus fotos y os iremos informando sobre su evolución y su protocolo veterinario.\n\nSexo: macho ♂️\nEstado: próximamente en adopción\n\nSi quieres ayudarnos con su manutención y primeros gastos veterinarios, puedes colaborar mediante:\n💌 PayPal: myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n💌 Bizum: 04872 (sección donativos de la app)\n💌 Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
-    status: 'Pronto en adopción',
+    size: 'Cachorro',
+    imageUrl: 'https://raw.githubusercontent.com/myanimalsm-apa/APA.-Myanimalsm-/refs/heads/main/Screenshot_2026-12-22-16-40-43-68_1c337646f29875672b5a61192b9010f9.jpg',
+    description: 'Mushu (4.5 meses) es un gatito-perro súper manso, tranquilo y juguetón, apto con otros gatos y perros. ¡Tiene todo su protocolo veterinario al día y busca familia definitiva!',
+    story: 'Mushu en adopción 🐉\n\nMushu viene de Guadalajara, su alimentadora y rescatista está haciendo CES en su colonia y él junto con Mulán entraron en la jaula trampa. Siendo tan pequeñitos y habiendo una mínima posibilidad de poder socializarlos, decidió sacarlos de allí para intentar buscarles una vida mejor 💖\n\nUna vez cumplida su cuarentena y habiendo iniciado el protocolo veterinario de ambos, nos pidió ayuda para que los tutelásemos y así poder gestionar sus futuras adopciones responsables✨ De modo que, desde hace unas semanitas, Mulán y Mushu forman parte de Apa Myanimalsm 😻\n\nHoy os presentamos a Mushu, es un gatito-perro, súper manso y sumiso, muy tranquilo, pero le vuelven loco los juguetes y está aprendiendo a traerlos con la boca 😂 Mushu está actuando como protector de Mulán, no son hermanos, vienen de camadas distintas, pero están muy unidos. El problema es que Mulán necesita más tiempo para terminar de confiar, tiene aún carácter semiferal, por lo que hemos decidido empezar a buscar una familia para Mushu antes de que "se haga demasiado mayor" (ya sabéis, en cuanto alcanzan los 6 meses empiezan a ser invisibles)🥹\n\nMushito es apto con otros gatos y perros, de hecho, ha convivido con diferentes animalitos en las dos casas de acogida donde ha estado. Buscamos una familia para él que le dé todo el amor del mundo, se merece lo mejor este bombón, ¿te animas a quererlo para toda la vida? ¡Escríbenos! 💌\n\nSexo: macho ♂️\nEdad: 4.5 meses\nDesparasitación: completa\nTest FELV FIV: negativo\nVacuna: trivalente\nChip: sí\n\nPuedes ayudarnos con sus gastos mediante:\n🐼PayPal myanimalsm@gmail.com (marca amigos/familiares para que no retenga)\n🐼Bizum: 04872 (sección donativos de la app)\n🐼Openbank: APA. Myanimalsm | ES69 0073 0100 5205 0607 9064',
+    status: 'En Adopción',
     medicalStatus: {
-      deworming: 'Pte',
-      felvFiv: 'Pte',
-      vaccination: 'Pte',
-      microchip: 'Pte',
+      deworming: 'Sí',
+      felvFiv: 'Negativo',
+      vaccination: 'Sí',
+      microchip: 'Sí',
       sterilization: 'Pte'
     }
   }

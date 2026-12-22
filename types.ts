@@ -10,7 +10,7 @@ export interface MedicalStatus {
   sterilization: MedicalStatusValue; // Esterilización
 }
 
-export type AnimalStatus = 'En Adopción' | 'Reservado' | 'Reservada' | 'En residencia' | 'Busca acogida urgente' | 'Pronto en adopción' | 'En recuperación' | 'Estado Crítico' | 'Pendiente de Adopción' | 'Adoptado' | 'Adoptada';
+export type AnimalStatus = 'En Adopción' | 'Reservado' | 'Reservada' | 'En residencia' | 'Busca acogida urgente' | 'Pronto en adopción' | 'En recuperación' | 'Crítico' | 'Pendiente de Adopción' | 'Adoptado' | 'Adoptada';
 
 export interface Animal {
   id: string;

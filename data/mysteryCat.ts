@@ -196,5 +196,5 @@ export const MICHIGAN_MYSTERY_IMAGE = createMysteryCatImage('Michigan', 'Próxim
 export const SIN_NOMBRE_GRIS_MYSTERY_IMAGE = createMysteryCatImage('Sin nombre aún', 'En recuperación');
 export const RUCULA_MYSTERY_IMAGE = createMysteryCatImage('Rúcula', 'En recuperación');
 export const MULAN_MYSTERY_IMAGE = createMysteryCatImage('Mulán', 'Próximamente');
-export const MUSHU_MYSTERY_IMAGE = createMysteryCatImage('Mushu', 'Próximamente');
+export const MUSHU_MYSTERY_IMAGE = createMysteryCatImage('Mushu', 'En adopción');
 export const MYSTERY_CAT_IMAGE = NIKKI_MYSTERY_IMAGE;
