@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -33,9 +33,9 @@ const App: React.FC = () => {
         <AuthProvider>
           <AnimalProvider>
             <ScrollToTop />
-            <div className="flex flex-col min-h-screen bg-stone-50 dark:bg-stone-950 font-sans text-stone-800 dark:text-stone-200 transition-colors duration-300 overflow-x-hidden">
+            <div className="flex flex-col min-h-screen bg-stone-50 dark:bg-stone-950 font-sans text-stone-800 dark:text-stone-200 transition-colors duration-300 overflow-x-clip">
               <Navbar />
-              <main className="flex-grow overflow-x-hidden">
+              <main className="flex-grow overflow-x-clip">
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/nosotros" element={<About />} />

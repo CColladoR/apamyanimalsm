@@ -85,33 +85,35 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
         {/* Dual Split Images */}
         <div className="relative h-[134px] sm:h-[166px] grid grid-cols-2 overflow-hidden bg-stone-100 dark:bg-stone-800 flex-shrink-0">
           {/* Left Animal Photo */}
-          <div className="relative h-full overflow-hidden border-r border-white/40 dark:border-stone-800 group/left">
+          <Link to={`/animal/${primaryAnimal.id}`} className="relative h-full overflow-hidden border-r border-white/40 dark:border-stone-800 group/left block">
             <img 
               src={primaryAnimal.imageUrl} 
               alt={primaryAnimal.name} 
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               style={{ objectPosition: primaryAnimal.imagePosition || 'center' }}
             />
             <div className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-bold">
               {primaryAnimal.name}
             </div>
-          </div>
+          </Link>
 
           {/* Right Animal Photo */}
-          <div className="relative h-full overflow-hidden group/right">
+          <Link to={`/animal/${partnerAnimal.id}`} className="relative h-full overflow-hidden group/right block">
             <img 
               src={partnerAnimal.imageUrl} 
               alt={partnerAnimal.name} 
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               style={{ objectPosition: partnerAnimal.imagePosition || 'center' }}
             />
             <div className="absolute bottom-2 right-2 bg-black/60 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-bold">
               {partnerAnimal.name}
             </div>
-          </div>
+          </Link>
 
           {/* Central Heart Connection Icon */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
             <div className="bg-white dark:bg-stone-900 text-rose-500 p-1.5 rounded-full shadow-lg border-2 border-rose-200 dark:border-rose-900/50 flex items-center justify-center transform group-hover:scale-110 transition-transform">
               <Heart size={13} className="fill-rose-500" />
             </div>
@@ -121,10 +123,12 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
         {/* Info Card Content */}
         <div className="p-3 flex flex-col flex-grow">
           <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="text-sm font-bold text-stone-800 dark:text-stone-100 flex items-center gap-1 min-w-0">
-              <span className="truncate">{primaryAnimal.name} & {partnerAnimal.name}</span>
-              <Sparkles size={12} className="text-amber-500 flex-shrink-0" />
-            </h3>
+            <Link to={`/animal/${primaryAnimal.id}`} className="min-w-0">
+              <h3 className="text-sm font-bold text-stone-800 dark:text-stone-100 hover:text-primary transition-colors flex items-center gap-1 min-w-0">
+                <span className="truncate">{primaryAnimal.name} & {partnerAnimal.name}</span>
+                <Sparkles size={12} className="text-amber-500 flex-shrink-0" />
+              </h3>
+            </Link>
             <span className="text-[10px] leading-none bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold px-2 py-1 rounded-full flex items-center gap-1 flex-shrink-0 whitespace-nowrap">
               {isDeafDuo && <VolumeX size={10} />}
               Dúo

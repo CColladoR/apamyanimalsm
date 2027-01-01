@@ -24,6 +24,7 @@ export const Home: React.FC = () => {
   
   const [activeCategory, setActiveCategory] = useState<'Todos' | 'Perro' | 'Gato'>('Todos');
   const [activeStatus, setActiveStatus] = useState<string>('Todos');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'detailed' | 'compact'>('compact');
   
@@ -117,6 +118,12 @@ export const Home: React.FC = () => {
     return animals.filter(a => a.status !== 'Adoptado' && a.status !== 'Adoptada');
   }, [animals]);
 
+  const urgentAnimals = useMemo(() => {
+    return currentAssociationAnimals.filter(
+      a => a.status === 'Crítico' || a.status === 'Busca acogida urgente'
+    );
+  }, [currentAssociationAnimals]);
+
   // Rescue stats by year interactive modal state
   const [selectedYearStat, setSelectedYearStat] = useState<number | null>(null);
   const [yearModalSearch, setYearModalSearch] = useState('');
@@ -148,6 +155,8 @@ export const Home: React.FC = () => {
 
     const getPriority = (status: string) => priority[status] || 99;
 
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+
     return animals
       .filter(animal => animal.status !== 'Adoptado' && animal.status !== 'Adoptada')
       .filter(animal => {
@@ -157,7 +166,12 @@ export const Home: React.FC = () => {
           animal.status === activeStatus || 
           (activeStatus === 'Reservado' && animal.status === 'Reservada') ||
           (animal.secondaryStatuses && animal.secondaryStatuses.includes(activeStatus as any));
-        return matchesCategory && matchesStatus;
+        const partner = animal.bondedWithId ? animals.find(a => a.id === animal.bondedWithId) : undefined;
+        const matchesSearch = normalizedQuery === '' ||
+          animal.name.toLowerCase().includes(normalizedQuery) ||
+          (animal.breed && animal.breed.toLowerCase().includes(normalizedQuery)) ||
+          (partner && partner.name.toLowerCase().includes(normalizedQuery));
+        return matchesCategory && matchesStatus && matchesSearch;
       })
       .sort((a, b) => {
         // 1. Status priority comes first for all animals (En Adopción -> Busca acogida urgente -> Pronto en adopción -> En residencia -> Reservados)
@@ -177,7 +191,7 @@ export const Home: React.FC = () => {
 
         return 0;
       });
-  }, [activeCategory, activeStatus, animals]);
+  }, [activeCategory, activeStatus, searchQuery, animals]);
 
   const categories = [
     { id: 'Todos', label: 'Todos', icon: LayoutGrid },
@@ -219,7 +233,7 @@ export const Home: React.FC = () => {
   const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=APA.+Myanimalsm+Reseñas";
 
   return (
-    <div className="min-h-screen relative overflow-x-hidden w-full">
+    <div className="min-h-screen relative overflow-x-clip w-full">
       {/* Hero Section */}
       <div className="bg-background dark:bg-stone-900 pt-12 pb-8 md:pt-24 md:pb-12 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -233,7 +247,7 @@ export const Home: React.FC = () => {
       </div>
 
       {/* Animal List Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 overflow-x-clip">
         
         <div className="relative mb-6 md:mb-8 text-center">
           <div className="inline-flex flex-col items-center">
@@ -257,7 +271,7 @@ export const Home: React.FC = () => {
               <button 
                 onClick={resetAnimals}
                 className="bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 px-4 py-2 rounded-xl font-bold text-sm shadow-sm flex items-center gap-2 transition-transform hover:scale-105"
-                title="Restaurar datos originales"
+                title="Sincronizar datos desde Supabase"
               >
                   <RefreshCw size={18} />
               </button>
@@ -271,6 +285,42 @@ export const Home: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Urgent / Critical Spotlight Banner */}
+        {urgentAnimals.length > 0 && (
+          <div className="mb-4 bg-gradient-to-r from-rose-50 via-red-50/70 to-amber-50/60 dark:from-rose-950/30 dark:via-stone-900 dark:to-amber-950/20 border border-rose-200/80 dark:border-rose-900/50 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
+            <div className="flex items-center gap-2 text-xs font-bold text-rose-800 dark:text-rose-200">
+              <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+              </span>
+              <span>Casos urgentes que necesitan ayuda hoy:</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {urgentAnimals.map((animal) => (
+                <Link
+                  key={animal.id}
+                  to={`/animal/${animal.id}`}
+                  className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white dark:bg-stone-800 hover:bg-rose-100/70 dark:hover:bg-stone-700 border border-rose-200/80 dark:border-rose-900/50 text-xs font-bold text-stone-800 dark:text-stone-100 shadow-xs transition-all hover:-translate-y-0.5"
+                >
+                  <img
+                    src={animal.imageUrl}
+                    alt={animal.name}
+                    className="w-5 h-5 rounded-full object-cover flex-shrink-0"
+                  />
+                  <span>{animal.name}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold leading-none ${
+                    animal.status === 'Crítico'
+                      ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+                      : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                  }`}>
+                    {animal.status === 'Crítico' ? 'Crítico' : 'Acogida urgente'}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Unified Filter Toolbar - Compact Single-Row on Desktop */}
         <div className="sticky top-[64px] md:top-20 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md p-2.5 md:px-3.5 md:py-2.5 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-md mb-6 flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-2">
@@ -324,14 +374,14 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Subtle Divider on Desktop */}
-          <div className="hidden lg:block h-5 w-px bg-stone-200 dark:bg-stone-700 mx-1 flex-shrink-0" />
+          <div className="hidden lg:block h-5 w-px bg-stone-200 dark:bg-stone-700 mx-0.5 flex-shrink-0" />
 
-          {/* Status Filter, Clear & View Toggle (Inline on Desktop, Second Row on Mobile/Tablet) */}
+          {/* Status Filter, Search, Clear & View Toggle (Inline on Desktop, Second Row on Mobile/Tablet) */}
           <div className="flex items-end lg:items-center justify-between gap-2 flex-grow min-w-0">
             
-            {/* Left: Status Filter + Clear Button */}
-            <div className="flex items-center gap-2 flex-grow lg:flex-grow-0 min-w-0">
-               <div className="relative w-full sm:w-auto sm:min-w-[180px]" ref={dropdownRef}>
+            {/* Left: Status Filter + Search Input + Clear Button */}
+            <div className="flex items-center gap-2 flex-grow min-w-0">
+               <div className="relative flex-shrink-0 w-[138px] sm:w-[160px]" ref={dropdownRef}>
                  <button
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     className={`
@@ -349,7 +399,7 @@ export const Home: React.FC = () => {
                  </button>
 
                  {isDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-stone-800 rounded-xl shadow-2xl border border-stone-100 dark:border-stone-700 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-100 origin-top-left">
+                    <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-stone-800 rounded-xl shadow-2xl border border-stone-100 dark:border-stone-700 overflow-hidden z-50 origin-top-left">
                         {statusCategories.map((status) => {
                           const Icon = status.icon;
                           const isSelected = activeStatus === status.id;
@@ -377,11 +427,34 @@ export const Home: React.FC = () => {
                  )}
                </div>
 
-               {(activeCategory !== 'Todos' || activeStatus !== 'Todos') && (
+               {/* Search by name or breed */}
+               <div className="relative flex-grow min-w-0 sm:max-w-[200px] xl:max-w-[240px]">
+                 <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
+                 <input
+                   type="text"
+                   value={searchQuery}
+                   onChange={(e) => setSearchQuery(e.target.value)}
+                   placeholder="Buscar nombre..."
+                   aria-label="Buscar animal por nombre o raza"
+                   className="w-full pl-8 pr-7 py-2 rounded-full text-xs bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
+                 />
+                 {searchQuery && (
+                   <button
+                     onClick={() => setSearchQuery('')}
+                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
+                     aria-label="Borrar búsqueda"
+                   >
+                     <X size={13} />
+                   </button>
+                 )}
+               </div>
+
+               {(activeCategory !== 'Todos' || activeStatus !== 'Todos' || searchQuery.trim() !== '') && (
                   <button 
-                    onClick={() => { setActiveCategory('Todos'); setActiveStatus('Todos'); }}
+                    onClick={() => { setActiveCategory('Todos'); setActiveStatus('Todos'); setSearchQuery(''); }}
                     className="flex-shrink-0 p-2 rounded-full bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-colors"
                     title="Limpiar filtros"
+                    aria-label="Limpiar filtros"
                   >
                     <XCircle size={16} />
                   </button>
@@ -480,7 +553,7 @@ export const Home: React.FC = () => {
             <h3 className="text-xl font-bold text-stone-800 dark:text-stone-100 mb-2">No hay resultados</h3>
             <p className="text-stone-600 dark:text-stone-400 mb-6">Prueba con otros filtros o borra los actuales.</p>
             <button 
-              onClick={() => { setActiveCategory('Todos'); setActiveStatus('Todos'); }}
+              onClick={() => { setActiveCategory('Todos'); setActiveStatus('Todos'); setSearchQuery(''); }}
               className="bg-primary text-white px-6 py-2 rounded-full font-bold text-sm shadow-md"
             >
               Ver todos los animales

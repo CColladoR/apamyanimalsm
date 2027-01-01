@@ -138,7 +138,7 @@ export const AnimalFormModal: React.FC<AnimalFormModalProps> = ({ isOpen, onClos
                         <label className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Estado</label>
                         <select name="status" value={formData.status} onChange={handleChange} className="w-full rounded-lg border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 p-2.5 text-sm font-bold text-teal-600">
                             <option value="En Adopción">En Adopción</option>
-                            <option value="Urgente">Urgente</option>
+                            <option value="Busca acogida urgente">Busca acogida urgente</option>
                             <option value="Pronto en adopción">Pronto en adopción</option>
                             <option value="Crítico">Crítico</option>
                             <option value="En recuperación">En recuperación</option>

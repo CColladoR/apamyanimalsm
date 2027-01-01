@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DONATION_METHODS } from '../constants';
-import { Users, Smartphone, CreditCard, Landmark, ArrowRight, ExternalLink, Gift, ShoppingBag, Package, Heart } from 'lucide-react';
+import { Users, Smartphone, CreditCard, Landmark, ExternalLink, Gift, ShoppingBag, Package, Heart, Copy, Check } from 'lucide-react';
 
 const IconMap: Record<string, React.ReactNode> = {
   'Users': <Users size={32} />,
@@ -10,10 +10,35 @@ const IconMap: Record<string, React.ReactNode> = {
   'Heart': <Heart size={32} />,
 };
 
+const extractCopyValue = (details: string): string => {
+  const colonIdx = details.indexOf(':');
+  return colonIdx !== -1 ? details.slice(colonIdx + 1).trim() : details.trim();
+};
+
 export const Donate: React.FC = () => {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
   // Separamos el método Teaming para destacarlo, y el resto los mostramos en grid
   const mainMethods = DONATION_METHODS.filter(m => m.name !== 'Teaming');
   const teamingMethod = DONATION_METHODS.find(m => m.name === 'Teaming');
+
+  const handleCopy = async (id: string, details: string) => {
+    const valueToCopy = extractCopyValue(details);
+    try {
+      await navigator.clipboard.writeText(valueToCopy);
+    } catch {
+      const input = document.createElement('input');
+      input.value = valueToCopy;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopiedId(id);
+    setTimeout(() => {
+      setCopiedId((current) => (current === id ? null : current));
+    }, 2200);
+  };
 
   return (
     <div className="min-h-screen py-16 bg-stone-50 dark:bg-stone-950 transition-colors duration-300">
@@ -28,44 +53,71 @@ export const Donate: React.FC = () => {
 
         {/* Grid para métodos de donación puntual (Bizum, Transferencia, PayPal, Coral) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12">
-          {mainMethods.map((method) => (
-            <div key={method.id} className="bg-white dark:bg-stone-900 rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-8 hover:shadow-xl transition-all duration-300 flex flex-col relative overflow-hidden group">
-               {/* Decorative background circle */}
-               <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full opacity-10 ${method.color}`}></div>
-               
-               <div className="flex items-start justify-between mb-6">
-                 <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl text-white ${method.color} shadow-md`}>
-                   {IconMap[method.iconName]}
+          {mainMethods.map((method) => {
+            const isCopied = copiedId === method.id;
+            return (
+              <div key={method.id} className="bg-white dark:bg-stone-900 rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-8 hover:shadow-xl transition-all duration-300 flex flex-col relative overflow-hidden group">
+                 {/* Decorative background circle */}
+                 <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full opacity-10 ${method.color}`}></div>
+                 
+                 <div className="flex items-start justify-between mb-6">
+                   <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl text-white ${method.color} shadow-md`}>
+                     {IconMap[method.iconName]}
+                   </div>
                  </div>
-               </div>
 
-               <h3 className="text-xl md:text-2xl font-bold text-stone-800 dark:text-stone-100 mb-2">{method.name}</h3>
-               <p className="text-stone-600 dark:text-stone-400 mb-6 text-base flex-grow">{method.description}</p>
-               
-               {method.details && (
-                 <div className="mb-6 p-3 bg-stone-50 dark:bg-stone-800 rounded-lg font-mono text-[11px] sm:text-xs text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 whitespace-nowrap overflow-x-auto scrollbar-hide">
-                   {method.details}
-                 </div>
-               )}
+                 <h3 className="text-xl md:text-2xl font-bold text-stone-800 dark:text-stone-100 mb-2">{method.name}</h3>
+                 <p className="text-stone-600 dark:text-stone-400 mb-6 text-base flex-grow">{method.description}</p>
+                 
+                 {method.details && (
+                   <div className="mb-6 flex items-center justify-between gap-2 p-2.5 pl-3 bg-stone-50 dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700">
+                     <span className="font-mono text-[11px] sm:text-xs text-stone-700 dark:text-stone-300 whitespace-nowrap overflow-x-auto scrollbar-hide">
+                       {method.details}
+                     </span>
+                     <button
+                       type="button"
+                       onClick={() => handleCopy(method.id, method.details!)}
+                       className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                         isCopied
+                           ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                           : 'bg-white dark:bg-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-600 border border-stone-200 dark:border-stone-600 shadow-xs'
+                       }`}
+                       aria-label={`Copiar ${method.name}`}
+                     >
+                       {isCopied ? (
+                         <>
+                           <Check size={13} />
+                           <span>¡Copiado!</span>
+                         </>
+                       ) : (
+                         <>
+                           <Copy size={13} />
+                           <span>Copiar</span>
+                         </>
+                       )}
+                     </button>
+                   </div>
+                 )}
 
-               {method.note && (
-                 <div className="mb-6 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg text-xs text-amber-800 dark:text-amber-200 border border-amber-100 dark:border-amber-900/30">
-                   {method.note}
-                 </div>
-               )}
+                 {method.note && (
+                   <div className="mb-6 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg text-xs text-amber-800 dark:text-amber-200 border border-amber-100 dark:border-amber-900/30">
+                     {method.note}
+                   </div>
+                 )}
 
-               {method.actionUrl && (
-                 <a 
-                    href={method.actionUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className={`mt-auto inline-flex items-center justify-center w-full px-6 py-3 rounded-xl font-bold text-white transition-transform hover:-translate-y-0.5 ${method.color}`}
-                 >
-                    Donar con {method.name} <ExternalLink size={18} className="ml-2" />
-                 </a>
-               )}
-            </div>
-          ))}
+                 {method.actionUrl && (
+                   <a 
+                      href={method.actionUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className={`mt-auto inline-flex items-center justify-center w-full px-6 py-3 rounded-xl font-bold text-white transition-transform hover:-translate-y-0.5 ${method.color}`}
+                   >
+                      Donar con {method.name} <ExternalLink size={18} className="ml-2" />
+                   </a>
+                 )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Sección Destacada para Teaming */}

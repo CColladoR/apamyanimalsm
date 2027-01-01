@@ -1,17 +1,62 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAnimals } from '../context/AnimalContext';
 import { formatAnimalStatus } from '../constants';
-import { Heart, Home, Ruler, Calendar, Info, ArrowLeft, Check, X, Clock, Stethoscope, AlertCircle, Bookmark } from 'lucide-react';
+import {
+  Heart, Home, Calendar, Info, ArrowLeft, Check, X, Clock, Stethoscope,
+  Bookmark, Share2, Instagram, MessageCircle, ZoomIn, ChevronLeft, ChevronRight
+} from 'lucide-react';
 
 export const AnimalDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { animals } = useAnimals();
+  const [copiedShare, setCopiedShare] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   const animal = useMemo(() => animals.find(a => a.id === id), [id, animals]);
   const partnerAnimal = useMemo(() => {
     if (!animal?.bondedWithId) return undefined;
     return animals.find(a => a.id === animal.bondedWithId);
   }, [animal, animals]);
+
+  const allPhotos = useMemo(() => {
+    if (!animal) return [];
+    const list: { url: string; caption?: string }[] = [
+      { url: animal.imageUrl, caption: `${animal.name} • ${animal.breed}` },
+    ];
+    if (animal.galleryImages && animal.galleryImages.length > 0) {
+      animal.galleryImages.forEach((img) => {
+        list.push({ url: img.url, caption: img.caption || animal.name });
+      });
+    }
+    return list;
+  }, [animal]);
+
+  // Update browser tab title for the animal profile
+  useEffect(() => {
+    if (!animal) return;
+    const prevTitle = document.title;
+    document.title = `${animal.name} | APA Myanimalsm`;
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [animal]);
+
+  // Keyboard navigation for lightbox
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight' && allPhotos.length > 1) {
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % allPhotos.length));
+      } else if (e.key === 'ArrowLeft' && allPhotos.length > 1) {
+        setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + allPhotos.length) % allPhotos.length));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, allPhotos.length]);
 
   if (!animal) {
     return (
@@ -21,6 +66,49 @@ export const AnimalDetail: React.FC = () => {
       </div>
     );
   }
+
+  const displayName = partnerAnimal && animal.isJointAdoption
+    ? `${animal.name} y ${partnerAnimal.name}`
+    : animal.name;
+
+  const contactIntent = animal.status === 'Busca acogida urgente'
+    ? `acoger o adoptar a ${displayName}`
+    : `adoptar a ${displayName}`;
+
+  const prefilledMessage = `¡Hola! He visto la ficha de ${displayName} en la web de APA Myanimalsm y me gustaría informarme para ${contactIntent}.`;
+  const whatsappUrl = `https://wa.me/34644116063?text=${encodeURIComponent(prefilledMessage)}`;
+  const instagramUrl = `https://ig.me/m/apa.myanimalsm?text=${encodeURIComponent(prefilledMessage)}`;
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    const shareTitle = `${displayName} — APA Myanimalsm`;
+    const shareText = `Conoce a ${displayName} en APA Myanimalsm (${formatAnimalStatus(animal.status, animal.gender)}):`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      } catch {
+        // User cancelled or share failed; fall through to clipboard copy only if not AbortError
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      // Fallback for older browsers
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    }
+  };
 
   const renderStatusBadge = (status?: string) => {
     if (!status) return <span className="text-stone-400">-</span>;
@@ -43,19 +131,48 @@ export const AnimalDetail: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-12">
-      <Link to="/" className="inline-flex items-center text-stone-500 hover:text-primary dark:text-stone-400 transition-colors mb-6 md:mb-8 font-bold text-sm">
-        <ArrowLeft size={18} className="mr-2" />
-        Volver
-      </Link>
+      <div className="flex items-center justify-between gap-4 mb-6 md:mb-8">
+        <Link to="/" className="inline-flex items-center text-stone-500 hover:text-primary dark:text-stone-400 transition-colors font-bold text-sm">
+          <ArrowLeft size={18} className="mr-2" />
+          Volver
+        </Link>
+
+        <button
+          onClick={handleShare}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all shadow-xs ${
+            copiedShare
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+              : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-200 border-stone-200 dark:border-stone-700 hover:border-primary hover:text-primary'
+          }`}
+          aria-label={`Compartir ficha de ${animal.name}`}
+        >
+          {copiedShare ? (
+            <>
+              <Check size={15} />
+              <span>¡Enlace copiado!</span>
+            </>
+          ) : (
+            <>
+              <Share2 size={15} />
+              <span>Compartir ficha</span>
+            </>
+          )}
+        </button>
+      </div>
 
       <div className="bg-white dark:bg-stone-900 rounded-3xl shadow-xl overflow-hidden border border-stone-100 dark:border-stone-800">
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          {/* Image Side - Fixed aspect ratio for mobile */}
-          <div className="aspect-square lg:aspect-auto lg:h-[700px] relative overflow-hidden">
+          {/* Image Side - Clickable to open Lightbox */}
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(0)}
+            className="aspect-square lg:aspect-auto lg:h-[700px] relative overflow-hidden group cursor-zoom-in text-left w-full block"
+            aria-label={`Ampliar foto de ${animal.name}`}
+          >
             <img 
               src={animal.imageUrl} 
               alt={animal.name} 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
               style={{
                 objectPosition: animal.imagePosition || 'center',
                 transform: animal.imageScale ? `scale(${animal.imageScale})` : undefined,
@@ -65,7 +182,10 @@ export const AnimalDetail: React.FC = () => {
             <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-stone-800 shadow-md">
               {formatAnimalStatus(animal.status, animal.gender)}
             </div>
-          </div>
+            <div className="absolute top-4 right-4 bg-black/50 group-hover:bg-black/70 backdrop-blur-sm text-white p-2 rounded-full transition-colors shadow-md">
+              <ZoomIn size={18} />
+            </div>
+          </button>
 
           {/* Content Side */}
           <div className="p-5 sm:p-6 md:p-12 flex flex-col">
@@ -201,13 +321,24 @@ export const AnimalDetail: React.FC = () => {
                   {animal.galleryImages.map((img, idx) => (
                     <figure
                       key={idx}
-                      className="rounded-2xl overflow-hidden border border-stone-200/80 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/60 shadow-sm"
+                      className="rounded-2xl overflow-hidden border border-stone-200/80 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/60 shadow-sm group relative"
                     >
-                      <img
-                        src={img.url}
-                        alt={img.caption || `${animal.name} foto ${idx + 1}`}
-                        className="w-full h-auto max-h-[540px] object-contain mx-auto"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(idx + 1)}
+                        className="w-full block cursor-zoom-in relative"
+                        aria-label={`Ampliar foto ${idx + 2} de ${animal.name}`}
+                      >
+                        <img
+                          src={img.url}
+                          alt={img.caption || `${animal.name} foto ${idx + 1}`}
+                          loading="lazy"
+                          className="w-full h-auto max-h-[540px] object-contain mx-auto group-hover:scale-[1.01] transition-transform duration-300"
+                        />
+                        <span className="absolute top-3 right-3 bg-black/50 group-hover:bg-black/70 text-white p-1.5 rounded-full transition-colors">
+                          <ZoomIn size={16} />
+                        </span>
+                      </button>
                       {img.caption && (
                         <figcaption className="px-4 py-2.5 text-center text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-300 border-t border-stone-200/60 dark:border-stone-700/60">
                           {img.caption}
@@ -283,39 +414,129 @@ export const AnimalDetail: React.FC = () => {
                  </div>
                  <Link 
                    to="/donar"
-                   className="w-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 text-center py-4 rounded-2xl font-bold text-base md:text-lg transition-all active:scale-95 flex items-center justify-center gap-2"
+                   className="w-full bg-primary hover:bg-teal-600 text-white text-center py-4 rounded-2xl font-bold text-base md:text-lg transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
                  >
-                   <Heart size={20} className="text-accent" />
+                   <Heart size={20} className="fill-white" />
                    Ayudar con sus gastos veterinarios
                  </Link>
                </div>
             ) : (
-              <div className="mt-auto flex flex-col sm:flex-row gap-3">
-                <Link 
-                  to="/adopta" 
-                  className={`w-full text-white text-center py-4 rounded-2xl font-bold text-base md:text-lg transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 ${
-                    partnerAnimal && animal.isJointAdoption
-                      ? 'bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-rose-500/25'
-                      : 'bg-primary hover:bg-teal-600'
-                  }`}
-                >
-                  <Home size={20} />
-                  {partnerAnimal && animal.isJointAdoption
-                    ? `Adoptar a ${animal.name} y ${partnerAnimal.name}`
-                    : 'Adoptar'}
-                </Link>
-                <Link 
-                  to="/donar"
-                  className="w-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 text-center py-4 rounded-2xl font-bold text-base md:text-lg transition-all active:scale-95 flex items-center justify-center gap-2"
-                >
-                  <Heart size={20} className="text-accent" />
-                  Apadrinar
-                </Link>
+              <div className="mt-auto flex flex-col gap-3">
+                {/* Direct prefilled contact buttons */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full text-white text-center py-3.5 px-4 rounded-2xl font-bold text-sm md:text-base transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 ${
+                      partnerAnimal && animal.isJointAdoption
+                        ? 'bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-rose-500/25'
+                        : 'bg-primary hover:bg-teal-600'
+                    }`}
+                  >
+                    <Instagram size={18} className="flex-shrink-0" />
+                    <span className="truncate">Preguntar por {displayName}</span>
+                  </a>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center py-3.5 px-4 rounded-2xl font-bold text-sm md:text-base transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle size={18} className="flex-shrink-0" />
+                    <span>WhatsApp directo</span>
+                  </a>
+                </div>
+
+                {/* Secondary process & sponsor links */}
+                <div className="grid grid-cols-2 gap-3">
+                  <Link 
+                    to="/adopta" 
+                    className="w-full bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 text-center py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                  >
+                    <Home size={16} className="text-primary flex-shrink-0" />
+                    <span>Cómo adoptar</span>
+                  </Link>
+                  <Link 
+                    to="/donar"
+                    className="w-full bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 text-center py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                  >
+                    <Heart size={16} className="text-accent flex-shrink-0" />
+                    <span>Apadrinar</span>
+                  </Link>
+                </div>
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Photo Lightbox */}
+      {lightboxIndex !== null && allPhotos[lightboxIndex] && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Galería de fotos de ${animal.name}`}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(null)}
+            className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            aria-label="Cerrar visor"
+          >
+            <X size={24} />
+          </button>
+
+          {allPhotos.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIndex((lightboxIndex - 1 + allPhotos.length) % allPhotos.length);
+                }}
+                className="absolute left-3 sm:left-6 z-10 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                aria-label="Foto anterior"
+              >
+                <ChevronLeft size={28} />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIndex((lightboxIndex + 1) % allPhotos.length);
+                }}
+                className="absolute right-3 sm:right-6 z-10 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                aria-label="Foto siguiente"
+              >
+                <ChevronRight size={28} />
+              </button>
+            </>
+          )}
+
+          <div
+            className="flex flex-col items-center max-w-[92vw] max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={allPhotos[lightboxIndex].url}
+              alt={allPhotos[lightboxIndex].caption || animal.name}
+              className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl shadow-2xl"
+            />
+            <div className="mt-3 flex items-center gap-3 text-white/90 text-xs sm:text-sm font-medium text-center">
+              {allPhotos[lightboxIndex].caption && <span>{allPhotos[lightboxIndex].caption}</span>}
+              {allPhotos.length > 1 && (
+                <span className="px-2 py-0.5 rounded-full bg-white/15 text-xs font-bold">
+                  {lightboxIndex + 1} / {allPhotos.length}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
