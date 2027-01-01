@@ -4,7 +4,7 @@ import { useAnimals } from '../context/AnimalContext';
 import { formatAnimalStatus } from '../constants';
 import {
   Heart, Home, Calendar, Info, ArrowLeft, Check, X, Clock, Stethoscope,
-  Bookmark, Share2, Instagram, MessageCircle, ZoomIn, ChevronLeft, ChevronRight
+  Bookmark, Share2, Instagram, ZoomIn, ChevronLeft, ChevronRight
 } from 'lucide-react';
 
 export const AnimalDetail: React.FC = () => {
@@ -76,7 +76,6 @@ export const AnimalDetail: React.FC = () => {
     : `adoptar a ${displayName}`;
 
   const prefilledMessage = `¡Hola! He visto la ficha de ${displayName} en la web de APA Myanimalsm y me gustaría informarme para ${contactIntent}.`;
-  const whatsappUrl = `https://wa.me/34644116063?text=${encodeURIComponent(prefilledMessage)}`;
   const instagramUrl = `https://ig.me/m/apa.myanimalsm?text=${encodeURIComponent(prefilledMessage)}`;
 
   const handleShare = async () => {
@@ -422,32 +421,20 @@ export const AnimalDetail: React.FC = () => {
                </div>
             ) : (
               <div className="mt-auto flex flex-col gap-3">
-                {/* Direct prefilled contact buttons */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`w-full text-white text-center py-3.5 px-4 rounded-2xl font-bold text-sm md:text-base transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 ${
-                      partnerAnimal && animal.isJointAdoption
-                        ? 'bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-rose-500/25'
-                        : 'bg-primary hover:bg-teal-600'
-                    }`}
-                  >
-                    <Instagram size={18} className="flex-shrink-0" />
-                    <span className="truncate">Preguntar por {displayName}</span>
-                  </a>
-
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center py-3.5 px-4 rounded-2xl font-bold text-sm md:text-base transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
-                  >
-                    <MessageCircle size={18} className="flex-shrink-0" />
-                    <span>WhatsApp directo</span>
-                  </a>
-                </div>
+                {/* Direct prefilled Instagram contact button */}
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full text-white text-center py-4 px-5 rounded-2xl font-bold text-base md:text-lg transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2.5 ${
+                    partnerAnimal && animal.isJointAdoption
+                      ? 'bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-rose-500/25'
+                      : 'bg-primary hover:bg-teal-600'
+                  }`}
+                >
+                  <Instagram size={20} className="flex-shrink-0" />
+                  <span className="truncate">Preguntar por {displayName} en Instagram</span>
+                </a>
 
                 {/* Secondary process & sponsor links */}
                 <div className="grid grid-cols-2 gap-3">
