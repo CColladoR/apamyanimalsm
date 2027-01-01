@@ -48,9 +48,17 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
       ? '2 meses • Hermanitas inseparables.'
       : `${primaryAnimal.age} • ${siblingSubheading}`;
 
+  const compactBondText = isDeafDuo
+    ? '👂 Ambos son sordos • Solo se adoptan juntos'
+    : isAuroraAriel
+      ? '💞 2 meses • Hermanitas inseparables (Aurora es sorda)'
+      : isCheddarBambi
+        ? '💞 Total compatibilidad • Adopción conjunta'
+        : `💞 ${duoSubtitle}`;
+
   if (compact) {
     return (
-      <div className="col-span-2 sm:col-span-2 lg:col-span-2 bg-gradient-to-br from-rose-50/70 via-white to-amber-50/50 dark:from-stone-900 dark:via-stone-900 dark:to-stone-850 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border-2 border-rose-200/80 dark:border-rose-900/40 group flex flex-col relative">
+      <div className="col-span-2 sm:col-span-2 lg:col-span-2 bg-gradient-to-br from-rose-50/70 via-white to-amber-50/50 dark:from-stone-900 dark:via-stone-900 dark:to-stone-850 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border-2 border-rose-200/80 dark:border-rose-900/40 group flex flex-col h-full relative">
         {/* Ribbon Header */}
         <div className={`${
           isAdopted
@@ -58,10 +66,10 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
             : isReserved
               ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500'
               : 'bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500'
-        } text-white px-3 py-2 flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-bold shadow-sm`}>
-          <div className="flex items-center gap-1.5 min-w-0">
-            <Users size={13} className={`${isAdopted || isReserved ? '' : 'animate-pulse'} flex-shrink-0`} />
-            <span className="leading-tight">
+        } text-white h-6 px-2.5 flex items-center justify-between gap-1.5 text-[10px] font-bold shadow-sm flex-shrink-0`}>
+          <div className="flex items-center gap-1 min-w-0">
+            <Users size={12} className={`${isAdopted || isReserved ? '' : 'animate-pulse'} flex-shrink-0`} />
+            <span className="truncate leading-none">
               {isAdopted
                 ? '¡ADOPCIÓN CONJUNTA CONSEGUIDA!'
                 : isReserved
@@ -69,13 +77,13 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
                   : 'ADOPCIÓN CONJUNTA OBLIGATORIA'}
             </span>
           </div>
-          <span className="bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap flex-shrink-0">
+          <span className="bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full text-[9px] leading-none whitespace-nowrap flex-shrink-0">
             {statusLabel}
           </span>
         </div>
 
         {/* Dual Split Images */}
-        <div className="relative h-48 sm:h-56 grid grid-cols-2 overflow-hidden bg-stone-100 dark:bg-stone-800">
+        <div className="relative h-[134px] sm:h-[166px] grid grid-cols-2 overflow-hidden bg-stone-100 dark:bg-stone-800 flex-shrink-0">
           {/* Left Animal Photo */}
           <div className="relative h-full overflow-hidden border-r border-white/40 dark:border-stone-800 group/left">
             <img 
@@ -104,62 +112,43 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
 
           {/* Central Heart Connection Icon */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-            <div className="bg-white dark:bg-stone-900 text-rose-500 p-2 rounded-full shadow-lg border-2 border-rose-200 dark:border-rose-900/50 flex items-center justify-center transform group-hover:scale-110 transition-transform">
-              <Heart size={14} className="fill-rose-500" />
+            <div className="bg-white dark:bg-stone-900 text-rose-500 p-1.5 rounded-full shadow-lg border-2 border-rose-200 dark:border-rose-900/50 flex items-center justify-center transform group-hover:scale-110 transition-transform">
+              <Heart size={13} className="fill-rose-500" />
             </div>
           </div>
         </div>
 
         {/* Info Card Content */}
-        <div className="p-4 flex flex-col flex-grow">
-          <div className="flex items-start justify-between gap-2 mb-1">
-            <div className="min-w-0">
-              <h3 className="text-base sm:text-lg font-bold text-stone-800 dark:text-stone-100 flex items-center gap-1.5 flex-wrap">
-                <span>{primaryAnimal.name} & {partnerAnimal.name}</span>
-                <Sparkles size={14} className="text-amber-500 flex-shrink-0" />
-              </h3>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400">
-                {duoSubtitle}
-              </p>
-            </div>
-            <span className="text-xs bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold px-2 py-0.5 rounded-full flex items-center gap-1 flex-shrink-0 whitespace-nowrap">
-              {isDeafDuo && <VolumeX size={11} />}
+        <div className="p-3 flex flex-col flex-grow">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <h3 className="text-sm font-bold text-stone-800 dark:text-stone-100 flex items-center gap-1 min-w-0">
+              <span className="truncate">{primaryAnimal.name} & {partnerAnimal.name}</span>
+              <Sparkles size={12} className="text-amber-500 flex-shrink-0" />
+            </h3>
+            <span className="text-[10px] leading-none bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold px-2 py-1 rounded-full flex items-center gap-1 flex-shrink-0 whitespace-nowrap">
+              {isDeafDuo && <VolumeX size={10} />}
               Dúo
             </span>
           </div>
 
-          {/* Reason Badge */}
-          <div className="my-2 bg-rose-50/80 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40 rounded-xl p-2 text-[11px] text-stone-600 dark:text-stone-300 leading-snug">
-            {isDeafDuo ? (
-              <p>
-                👂 <strong>Ambos son totalmente sordos:</strong> se entienden con la mirada y se apoyan a diario. ¡Solo se adoptan juntos!
-              </p>
-            ) : isAuroraAriel ? (
-              <p>
-                💞 <strong>Vínculo inseparable:</strong> han crecido juntas, Aurora es sorda y se necesitan mutuamente para su bienestar y adaptación.
-              </p>
-            ) : isCheddarBambi ? (
-              <p>
-                💞 <strong>Total compatibilidad:</strong> no son hermanos pero por sus semejanzas en el carácter y total compatibilidad en la convivencia se marchan adoptados juntos.
-              </p>
-            ) : (
-              <p>
-                💞 <strong>Vínculo inseparable:</strong> han crecido {areBothFemale ? 'juntas' : 'juntos'} y se necesitan mutuamente para su bienestar y adaptación.
-              </p>
-            )}
-          </div>
+          <p
+            className="text-[10px] font-medium text-rose-700 dark:text-rose-300 mb-3 truncate"
+            title={compactBondText}
+          >
+            {compactBondText}
+          </p>
 
           {/* Actions */}
-          <div className="mt-auto pt-2 grid grid-cols-2 gap-2">
+          <div className="mt-auto grid grid-cols-2 gap-2">
             <Link 
               to={`/animal/${primaryAnimal.id}`}
-              className="text-center bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-bold py-1.5 px-2 rounded-xl text-xs transition-colors truncate"
+              className="text-center bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-bold py-1.5 px-2 rounded-lg text-[10px] transition-colors truncate"
             >
               Ficha {primaryAnimal.name}
             </Link>
             <Link 
               to={`/animal/${partnerAnimal.id}`}
-              className="text-center bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-bold py-1.5 px-2 rounded-xl text-xs transition-colors truncate"
+              className="text-center bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-bold py-1.5 px-2 rounded-lg text-[10px] transition-colors truncate"
             >
               Ficha {partnerAnimal.name}
             </Link>
