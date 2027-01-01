@@ -236,9 +236,22 @@ export const Home: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 overflow-x-hidden">
         
         <div className="relative mb-6 md:mb-8 text-center">
-           <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-800 dark:text-stone-100">
-            En Adopción
-          </h2>
+          <div className="inline-flex flex-col items-center">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800/70 text-teal-700 dark:text-teal-300 text-[11px] font-bold uppercase tracking-widest mb-2 shadow-xs">
+              <Heart size={11} className="fill-primary text-primary" />
+              Buscan hogar
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold tracking-tight text-stone-800 dark:text-stone-100">
+              En{' '}
+              <span className="relative inline-block isolate text-primary">
+                Adopción
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0.5 md:bottom-1 h-2.5 md:h-3 rounded-full bg-teal-200/70 dark:bg-teal-800/50 -z-10"
+                />
+              </span>
+            </h2>
+          </div>
           {isAuthenticated && (
             <div className="flex gap-2 justify-center sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 mt-3 sm:mt-0">
               <button 
@@ -259,11 +272,11 @@ export const Home: React.FC = () => {
           )}
         </div>
 
-        {/* Unified Filter Toolbar - Compact Version */}
-        <div className="sticky top-[64px] md:top-20 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md p-3 md:p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-lg mb-8 flex flex-col gap-3">
+        {/* Unified Filter Toolbar - Compact Single-Row on Desktop */}
+        <div className="sticky top-[64px] md:top-20 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md p-2.5 md:px-3.5 md:py-2.5 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-md mb-6 flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-2">
           
-          {/* Top Row: Categories */}
-          <div className="flex overflow-x-auto pb-1 -mx-3 px-3 md:mx-0 md:px-0 scrollbar-hide gap-2 w-auto items-center">
+          {/* Categories */}
+          <div className="flex overflow-x-auto pb-0.5 lg:pb-0 -mx-2.5 px-2.5 lg:mx-0 lg:px-0 scrollbar-hide gap-2 items-center flex-shrink-0">
                {categories.map((cat) => {
                 const Icon = cat.icon;
                 const isSelected = activeCategory === cat.id && activeStatus !== 'AdopcionConjunta';
@@ -275,9 +288,9 @@ export const Home: React.FC = () => {
                       if (activeStatus === 'AdopcionConjunta') setActiveStatus('Todos');
                     }}
                     className={`
-                      flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 border
+                      flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all duration-200 border
                       ${isSelected 
-                        ? 'bg-stone-800 dark:bg-stone-200 text-white dark:text-stone-900 border-stone-800 dark:border-stone-200 shadow-md' 
+                        ? 'bg-stone-800 dark:bg-stone-200 text-white dark:text-stone-900 border-stone-800 dark:border-stone-200 shadow-sm' 
                         : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 border-stone-200 dark:border-stone-700 hover:border-primary'}
                     `}
                   >
@@ -298,35 +311,38 @@ export const Home: React.FC = () => {
                 className={`
                   flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all duration-200 border
                   ${activeStatus === 'AdopcionConjunta'
-                    ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white border-transparent shadow-md ring-2 ring-rose-300 dark:ring-rose-900'
+                    ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white border-transparent shadow-sm ring-2 ring-rose-300 dark:ring-rose-900'
                     : 'bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-900/50 hover:border-rose-300'}
                 `}
               >
                 <Heart size={13} className={activeStatus === 'AdopcionConjunta' ? 'fill-white' : 'fill-rose-500 text-rose-500'} />
                 <span>Adopción Conjunta</span>
-                <span className="text-[10px] bg-rose-200/80 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 px-1.5 py-0.5 rounded-full font-semibold">
+                <span className="text-[10px] bg-rose-200/80 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 px-1.5 py-0.5 rounded-full font-semibold leading-none">
                   Dúos
                 </span>
               </button>
           </div>
 
-          {/* Bottom Row: Filters & View Toggle */}
-          <div className="flex items-end justify-between gap-3">
+          {/* Subtle Divider on Desktop */}
+          <div className="hidden lg:block h-5 w-px bg-stone-200 dark:bg-stone-700 mx-1 flex-shrink-0" />
+
+          {/* Status Filter, Clear & View Toggle (Inline on Desktop, Second Row on Mobile/Tablet) */}
+          <div className="flex items-end lg:items-center justify-between gap-2 flex-grow min-w-0">
             
             {/* Left: Status Filter + Clear Button */}
-            <div className="flex items-center gap-2 flex-grow min-w-0">
-               <div className="relative w-full sm:w-auto sm:min-w-[200px]" ref={dropdownRef}>
+            <div className="flex items-center gap-2 flex-grow lg:flex-grow-0 min-w-0">
+               <div className="relative w-full sm:w-auto sm:min-w-[180px]" ref={dropdownRef}>
                  <button
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     className={`
-                      w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all shadow-sm border
+                      w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-full text-xs font-bold transition-all shadow-xs border
                       ${activeStatus !== 'Todos' 
                         ? 'bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800' 
-                        : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border-stone-200 dark:border-stone-700'}
+                        : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border-stone-200 dark:border-stone-700 hover:border-primary'}
                     `}
                  >
-                    <div className="flex items-center gap-2 truncate">
-                      <Filter size={14} className={activeStatus !== 'Todos' ? 'text-teal-600' : 'text-stone-400 flex-shrink-0'} />
+                    <div className="flex items-center gap-1.5 truncate">
+                      <Filter size={13} className={activeStatus !== 'Todos' ? 'text-teal-600 flex-shrink-0' : 'text-stone-400 flex-shrink-0'} />
                       <span className="truncate">{activeStatus === 'Todos' ? 'Estado' : activeStatusObj?.label}</span>
                     </div>
                     <ChevronDown size={14} className={`flex-shrink-0 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
@@ -345,13 +361,13 @@ export const Home: React.FC = () => {
                                     setIsDropdownOpen(false);
                                 }}
                                 className={`
-                                  w-full text-left px-4 py-3.5 text-sm flex items-center gap-3 transition-colors border-b border-stone-50 dark:border-stone-700/50 last:border-0
+                                  w-full text-left px-4 py-3 text-xs sm:text-sm flex items-center gap-3 transition-colors border-b border-stone-50 dark:border-stone-700/50 last:border-0
                                   ${isSelected 
                                     ? 'bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 font-bold' 
                                     : 'text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-700/50'}
                                 `}
                             >
-                                 {Icon && <Icon size={16} className={isSelected ? 'text-teal-600 dark:text-teal-400' : 'text-stone-400'} />}
+                                 {Icon && <Icon size={15} className={isSelected ? 'text-teal-600 dark:text-teal-400' : 'text-stone-400'} />}
                                  {status.label}
                                  {isSelected && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-teal-500" />}
                             </button>
@@ -364,10 +380,10 @@ export const Home: React.FC = () => {
                {(activeCategory !== 'Todos' || activeStatus !== 'Todos') && (
                   <button 
                     onClick={() => { setActiveCategory('Todos'); setActiveStatus('Todos'); }}
-                    className="flex-shrink-0 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-colors"
+                    className="flex-shrink-0 p-2 rounded-full bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-colors"
                     title="Limpiar filtros"
                   >
-                    <XCircle size={18} />
+                    <XCircle size={16} />
                   </button>
                )}
             </div>
@@ -392,20 +408,20 @@ export const Home: React.FC = () => {
             </div>
 
             {/* Right (Desktop): View Toggle */}
-            <div className="hidden sm:flex items-center bg-stone-100 dark:bg-stone-800 p-1 rounded-xl border border-stone-200 dark:border-stone-700 ml-auto">
+            <div className="hidden sm:flex items-center bg-stone-100 dark:bg-stone-800 p-1 rounded-xl border border-stone-200 dark:border-stone-700 ml-auto flex-shrink-0">
                 <button 
                   onClick={() => setViewMode('detailed')}
                   className={`p-1.5 rounded-lg transition-all ${viewMode === 'detailed' ? 'bg-white dark:bg-stone-700 text-primary shadow-sm' : 'text-stone-400 hover:text-stone-600'}`}
                   title="Vista Detallada"
                 >
-                  <List size={18} />
+                  <List size={16} />
                 </button>
                 <button 
                   onClick={() => setViewMode('compact')}
                   className={`p-1.5 rounded-lg transition-all ${viewMode === 'compact' ? 'bg-white dark:bg-stone-700 text-primary shadow-sm' : 'text-stone-400 hover:text-stone-600'}`}
                   title="Vista Cuadrícula"
                 >
-                  <Grip size={18} />
+                  <Grip size={16} />
                 </button>
             </div>
           </div>
