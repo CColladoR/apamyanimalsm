@@ -248,7 +248,8 @@ export const AnimalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
               breed: source.breed,
               galleryImages: source.galleryImages,
               bondedWithId: source.bondedWithId || undefined,
-              isJointAdoption: source.isJointAdoption ? true : false
+              isJointAdoption: source.isJointAdoption ? true : false,
+              adoptedYear: source.adoptedYear
             };
             if (!source.isJointAdoption) {
               delete data[idx].bondedWithId;

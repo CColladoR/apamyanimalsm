@@ -52,13 +52,18 @@ export const AnimalFormModal: React.FC<AnimalFormModalProps> = ({ isOpen, onClos
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const isAdoptedStatus = formData.status === 'Adoptado' || formData.status === 'Adoptada';
+    const wasAlreadyAdopted = initialData?.status === 'Adoptado' || initialData?.status === 'Adoptada';
     const finalData = {
       ...formData,
-      status: (formData.status === 'Adoptado' || formData.status === 'Adoptada')
+      status: isAdoptedStatus
         ? (formData.gender === 'Hembra' ? 'Adoptada' : 'Adoptado')
         : (formData.status === 'Reservado' || formData.status === 'Reservada')
           ? (formData.gender === 'Hembra' ? 'Reservada' : 'Reservado')
-          : formData.status
+          : formData.status,
+      adoptedYear: isAdoptedStatus
+        ? (formData.adoptedYear ?? (wasAlreadyAdopted ? 2026 : 2027))
+        : undefined
     } as Animal;
     onSave(finalData);
     onClose();

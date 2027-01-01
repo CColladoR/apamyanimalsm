@@ -16,6 +16,7 @@ import { AnimalFormModal } from '../components/AnimalFormModal';
 import { Animal } from '../types';
 import { getWeeklyReviews, GOOGLE_REVIEWS_URL, ALL_REVIEWS } from '../data/reviews';
 import { AdoptedConfetti } from '../components/AdoptedConfetti';
+import { formatAnimalStatus } from '../constants';
 
 export const Home: React.FC = () => {
   const { animals, addAnimal, updateAnimal, resetAnimals } = useAnimals();
@@ -65,17 +66,38 @@ export const Home: React.FC = () => {
     return animals.filter(a => a.status === 'Adoptado' || a.status === 'Adoptada');
   }, [animals]);
 
+  const adopted2027Animals = useMemo(() => {
+    return adoptedAnimals.filter(a => a.adoptedYear === 2027);
+  }, [adoptedAnimals]);
+
+  const adopted2026Animals = useMemo(() => {
+    return adoptedAnimals.filter(a => (a.adoptedYear ?? 2026) === 2026);
+  }, [adoptedAnimals]);
+
   // Finales Felices showcase & modal state
   const adoptedScrollRef = useRef<HTMLDivElement>(null);
   const [adoptedFilter, setAdoptedFilter] = useState<'Todos' | 'Perro' | 'Gato'>('Todos');
   const [isAdoptedModalOpen, setIsAdoptedModalOpen] = useState(false);
+  const [adoptedModalYear, setAdoptedModalYear] = useState<2027 | 2026>(2026);
   const [adoptedSearchQuery, setAdoptedSearchQuery] = useState('');
 
-  const adoptedDogsCount = useMemo(() => adoptedAnimals.filter(a => a.species === 'Perro').length, [adoptedAnimals]);
-  const adoptedCatsCount = useMemo(() => adoptedAnimals.filter(a => a.species === 'Gato').length, [adoptedAnimals]);
+  const adopted2027DogsCount = useMemo(() => adopted2027Animals.filter(a => a.species === 'Perro').length, [adopted2027Animals]);
+  const adopted2027CatsCount = useMemo(() => adopted2027Animals.filter(a => a.species === 'Gato').length, [adopted2027Animals]);
 
-  const filteredAdoptedAnimals = useMemo(() => {
-    return adoptedAnimals
+  const activeModalAdoptedList = adoptedModalYear === 2027 ? adopted2027Animals : adopted2026Animals;
+
+  const filteredAdopted2027Animals = useMemo(() => {
+    return adopted2027Animals
+      .filter(animal => adoptedFilter === 'Todos' || animal.species === adoptedFilter)
+      .sort((a, b) => {
+        if (a.bondedWithId === b.id) return -1;
+        if (b.bondedWithId === a.id) return 1;
+        return 0;
+      });
+  }, [adopted2027Animals, adoptedFilter]);
+
+  const filteredModalAdoptedAnimals = useMemo(() => {
+    return activeModalAdoptedList
       .filter(animal => {
         const matchesFilter = adoptedFilter === 'Todos' || animal.species === adoptedFilter;
         const matchesSearch = adoptedSearchQuery.trim() === '' || 
@@ -89,23 +111,28 @@ export const Home: React.FC = () => {
         if (b.bondedWithId === a.id) return 1;
         return 0;
       });
-  }, [adoptedAnimals, adoptedFilter, adoptedSearchQuery]);
+  }, [activeModalAdoptedList, adoptedFilter, adoptedSearchQuery]);
+
+  const currentAssociationAnimals = useMemo(() => {
+    return animals.filter(a => a.status !== 'Adoptado' && a.status !== 'Adoptada');
+  }, [animals]);
 
   // Rescue stats by year interactive modal state
   const [selectedYearStat, setSelectedYearStat] = useState<number | null>(null);
   const [yearModalSearch, setYearModalSearch] = useState('');
   const [yearModalFilter, setYearModalFilter] = useState<'Todos' | 'Perro' | 'Gato'>('Todos');
 
-  const filteredYearAdoptedAnimals = useMemo(() => {
-    if (selectedYearStat !== 2026) return [];
-    return adoptedAnimals.filter(animal => {
+  const filteredYearAnimals = useMemo(() => {
+    if (selectedYearStat !== 2026 && selectedYearStat !== 2027) return [];
+    const sourceList = selectedYearStat === 2027 ? currentAssociationAnimals : adopted2026Animals;
+    return sourceList.filter(animal => {
       const matchesFilter = yearModalFilter === 'Todos' || animal.species === yearModalFilter;
       const matchesSearch = yearModalSearch.trim() === '' || 
         animal.name.toLowerCase().includes(yearModalSearch.toLowerCase()) ||
         (animal.breed && animal.breed.toLowerCase().includes(yearModalSearch.toLowerCase()));
       return matchesFilter && matchesSearch;
     });
-  }, [adoptedAnimals, selectedYearStat, yearModalFilter, yearModalSearch]);
+  }, [adopted2026Animals, currentAssociationAnimals, selectedYearStat, yearModalFilter, yearModalSearch]);
 
   const filteredAnimals = useMemo(() => {
     const priority: Record<string, number> = {
@@ -183,7 +210,8 @@ export const Home: React.FC = () => {
     { year: 2023, count: 63 },
     { year: 2024, count: 71 },
     { year: 2025, count: 40 },
-    { year: 2026, count: animals.length },
+    { year: 2026, count: 44 },
+    { year: 2027, count: currentAssociationAnimals.length },
   ];
 
   const maxStat = Math.max(...RESCUE_STATS.map(s => s.count));
@@ -446,22 +474,24 @@ export const Home: React.FC = () => {
       </div>
 
       {/* Finales Felices Section - Modern Horizontal Showcase */}
-      {adoptedAnimals.length > 0 && (
-        <section className="bg-gradient-to-b from-stone-50 via-white to-stone-50 dark:from-stone-950 dark:via-stone-900/60 dark:to-stone-950 py-10 md:py-14 border-y border-stone-200/80 dark:border-stone-800 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Header with Title & Action Controls */}
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-800 dark:text-stone-100 flex items-center justify-center gap-2.5">
-                <span>Finales Felices</span>
-                <span className="text-xs md:text-sm font-sans font-semibold px-2.5 py-0.5 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-300/70 dark:border-stone-700 align-middle">
-                  2026
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 max-w-xl mx-auto">
-                Cada uno de ellos ya duerme seguro en su hogar definitivo. Desliza para conocer a todos los peludos que han cambiado su destino en 2026.
-              </p>
+      <section className="bg-gradient-to-b from-stone-50 via-white to-stone-50 dark:from-stone-950 dark:via-stone-900/60 dark:to-stone-950 py-10 md:py-14 border-y border-stone-200/80 dark:border-stone-800 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header with Title & Action Controls */}
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-800 dark:text-stone-100 flex items-center justify-center gap-2.5">
+              <span>Finales Felices</span>
+              <span className="text-xs md:text-sm font-sans font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800 align-middle">
+                2027
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 max-w-xl mx-auto">
+              {adopted2027Animals.length > 0
+                ? 'Cada uno de ellos ya duerme seguro en su hogar definitivo. Desliza para conocer a todos los peludos que han cambiado su destino en 2027.'
+                : 'Comenzamos un nuevo año con las mismas ganas de cambiar vidas y llenar nuevos hogares de ronroneos y patitas felices.'}
+            </p>
 
-              {/* Controls: Filter tabs & carousel navigation */}
+            {/* Controls: only shown when 2027 has adoptions */}
+            {adopted2027Animals.length > 0 && (
               <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
                 {/* Species Pills */}
                 <div className="inline-flex p-1 bg-stone-100 dark:bg-stone-800/80 rounded-full border border-stone-200/60 dark:border-stone-700/60 text-xs">
@@ -473,7 +503,7 @@ export const Home: React.FC = () => {
                         : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
                     }`}
                   >
-                    🐕 Perros ({adoptedDogsCount})
+                    🐕 Perros ({adopted2027DogsCount})
                   </button>
                   <button
                     onClick={() => setAdoptedFilter(prev => prev === 'Gato' ? 'Todos' : 'Gato')}
@@ -483,31 +513,82 @@ export const Home: React.FC = () => {
                         : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
                     }`}
                   >
-                    🐈 Gatos ({adoptedCatsCount})
+                    🐈 Gatos ({adopted2027CatsCount})
                   </button>
                 </div>
 
-                {/* View all modal button */}
+                {/* View all 2027 modal button */}
                 <button
-                  onClick={() => setIsAdoptedModalOpen(true)}
+                  onClick={() => {
+                    setAdoptedModalYear(2027);
+                    setAdoptedFilter('Todos');
+                    setAdoptedSearchQuery('');
+                    setIsAdoptedModalOpen(true);
+                  }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 rounded-full border border-stone-200 dark:border-stone-700 text-xs font-semibold shadow-xs transition-all"
-                  title="Extender y abrir galería de adoptados"
-                  aria-label="Abrir galería de adoptados"
+                  title="Extender y abrir galería de adoptados 2027"
+                  aria-label="Abrir galería de adoptados 2027"
                 >
                   <Maximize2 size={13} className="text-primary" />
                   <span className="hidden sm:inline">Extender galería</span>
-                  <span>({adoptedAnimals.length})</span>
+                  <span>({adopted2027Animals.length})</span>
                 </button>
-              </div>
-            </div>
 
-            {/* Showcase Cards Carousel */}
-            {filteredAdoptedAnimals.length > 0 ? (
+                {adopted2026Animals.length > 0 && (
+                  <button
+                    onClick={() => {
+                      setAdoptedModalYear(2026);
+                      setAdoptedFilter('Todos');
+                      setAdoptedSearchQuery('');
+                      setIsAdoptedModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100/80 dark:bg-stone-800/80 hover:bg-stone-200/80 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 rounded-full border border-stone-200/80 dark:border-stone-700 text-xs font-semibold transition-all"
+                  >
+                    <History size={13} className="text-stone-500" />
+                    <span>Recuerdos 2026 ({adopted2026Animals.length})</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 2027 Provisional Warm Message OR 2027 Showcase Carousel */}
+          {adopted2027Animals.length === 0 ? (
+            <div className="max-w-2xl mx-auto bg-white dark:bg-stone-900/80 rounded-3xl border border-stone-200/80 dark:border-stone-800 shadow-sm p-6 sm:p-8 text-center relative overflow-hidden">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-50 to-rose-50 dark:from-teal-950/60 dark:to-rose-950/50 border border-teal-100 dark:border-teal-900/50 text-primary mx-auto mb-4 flex items-center justify-center shadow-xs">
+                <Sparkles size={26} className="text-teal-600 dark:text-teal-400" />
+              </div>
+
+              <h3 className="font-serif font-bold text-xl sm:text-2xl text-stone-800 dark:text-stone-100 mb-2">
+                ¡Estrenamos 2027 esperando al primer final feliz!
+              </h3>
+
+              <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed max-w-lg mx-auto mb-5">
+                Muy pronto este rinconcito volverá a llenarse de despedidas felices y familias definitivas. Mientras tanto, nos llena el corazón recordar que en <strong className="text-stone-800 dark:text-stone-100">2026 conseguimos {adopted2026Animals.length} finales felices</strong> que hoy duermen calentitos y queridos en sus hogares.
+              </p>
+
+              {adopted2026Animals.length > 0 && (
+                <button
+                  onClick={() => {
+                    setAdoptedModalYear(2026);
+                    setAdoptedFilter('Todos');
+                    setAdoptedSearchQuery('');
+                    setIsAdoptedModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-full text-xs sm:text-sm font-bold shadow-md transition-all hover:scale-[1.02] active:scale-95"
+                >
+                  <Heart size={15} className="fill-white/90" />
+                  <span>Recordar los {adopted2026Animals.length} finales felices de 2026</span>
+                </button>
+              )}
+            </div>
+          ) : filteredAdopted2027Animals.length > 0 ? (
+            <>
               <div 
                 ref={adoptedScrollRef}
                 className="flex overflow-x-auto gap-4 sm:gap-5 pb-4 pt-1 px-1 snap-x snap-mandatory scrollbar-hide scroll-smooth"
               >
-                {filteredAdoptedAnimals.map((animal) => (
+                {filteredAdopted2027Animals.map((animal) => (
                   <Link 
                     key={animal.id} 
                     to={`/animal/${animal.id}`}
@@ -574,212 +655,212 @@ export const Home: React.FC = () => {
                   </Link>
                 ))}
               </div>
-            ) : (
-              <div className="text-center py-10 bg-white dark:bg-stone-800/50 rounded-2xl border border-stone-200/60 dark:border-stone-800">
-                <p className="text-stone-500 text-sm">No hay animales en este filtro.</p>
+
+              {/* Quick helper indicator */}
+              <div className="flex items-center justify-center mt-3 px-1 text-xs text-stone-400 dark:text-stone-500">
+                <span className="flex items-center gap-1 text-[11px]">
+                  <span>← Desliza horizontalmente para explorar todos los finales felices →</span>
+                </span>
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-10 bg-white dark:bg-stone-800/50 rounded-2xl border border-stone-200/60 dark:border-stone-800">
+              <p className="text-stone-500 text-sm">No hay animales en este filtro.</p>
+              <button
+                onClick={() => setAdoptedFilter('Todos')}
+                className="mt-2 text-primary text-xs font-bold hover:underline"
+              >
+                Ver todos los {adopted2027Animals.length} animales adoptados en 2027
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Full Adopted Animals Gallery Modal */}
+        {isAdoptedModalOpen && (
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+            <div className="bg-white dark:bg-stone-900 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-stone-200 dark:border-stone-800">
+              {/* Modal Header */}
+              <div className="p-5 sm:p-6 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center">
+                    <Heart size={20} className="fill-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-xl text-stone-800 dark:text-stone-100 flex items-center gap-2">
+                      <span>Galería de Finales Felices</span>
+                      <span className="text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700">
+                        {adoptedModalYear}
+                      </span>
+                    </h3>
+                    <p className="text-xs text-stone-500 dark:text-stone-400">
+                      {activeModalAdoptedList.length} historias con final feliz en {adoptedModalYear} en APA Myanimalsm
+                    </p>
+                  </div>
+                </div>
                 <button
-                  onClick={() => setAdoptedFilter('Todos')}
-                  className="mt-2 text-primary text-xs font-bold hover:underline"
+                  onClick={() => {
+                    setIsAdoptedModalOpen(false);
+                    setAdoptedSearchQuery('');
+                  }}
+                  className="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
+                  aria-label="Cerrar galería"
                 >
-                  Ver todos los {adoptedAnimals.length} animales adoptados
+                  <X size={20} />
                 </button>
               </div>
-            )}
 
-            {/* Quick helper indicator */}
-            <div className="flex items-center justify-center mt-3 px-1 text-xs text-stone-400 dark:text-stone-500">
-              <span className="flex items-center gap-1 text-[11px]">
-                <span>← Desliza horizontalmente para explorar todos los finales felices →</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Full Adopted Animals Gallery Modal */}
-          {isAdoptedModalOpen && (
-            <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-              <div className="bg-white dark:bg-stone-900 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-stone-200 dark:border-stone-800">
-                {/* Modal Header */}
-                <div className="p-5 sm:p-6 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center">
-                      <Heart size={20} className="fill-emerald-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-serif font-bold text-xl text-stone-800 dark:text-stone-100 flex items-center gap-2">
-                        <span>Galería de Finales Felices</span>
-                        <span className="text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700">
-                          2026
-                        </span>
-                      </h3>
-                      <p className="text-xs text-stone-500 dark:text-stone-400">
-                        {adoptedAnimals.length} historias con final feliz en 2026 en APA Myanimalsm
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => {
-                      setIsAdoptedModalOpen(false);
-                      setAdoptedSearchQuery('');
-                    }}
-                    className="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
-                    aria-label="Cerrar galería"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                {/* Modal Search & Filters */}
-                <div className="p-4 sm:px-6 bg-stone-50 dark:bg-stone-900/50 border-b border-stone-100 dark:border-stone-800 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                  {/* Search input */}
-                  <div className="relative flex-grow max-w-md">
-                    <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-                    <input
-                      type="text"
-                      placeholder="Buscar por nombre o raza..."
-                      value={adoptedSearchQuery}
-                      onChange={(e) => setAdoptedSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-full text-stone-800 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-primary"
-                    />
-                    {adoptedSearchQuery && (
-                      <button
-                        onClick={() => setAdoptedSearchQuery('')}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
-                      >
-                        <X size={14} />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Species filter pills */}
-                  <div className="inline-flex p-1 bg-stone-200/60 dark:bg-stone-800 rounded-full text-xs self-start sm:self-auto">
+              {/* Modal Search & Filters */}
+              <div className="p-4 sm:px-6 bg-stone-50 dark:bg-stone-900/50 border-b border-stone-100 dark:border-stone-800 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                {/* Search input */}
+                <div className="relative flex-grow max-w-md">
+                  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <input
+                    type="text"
+                    placeholder="Buscar por nombre o raza..."
+                    value={adoptedSearchQuery}
+                    onChange={(e) => setAdoptedSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-full text-stone-800 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                  {adoptedSearchQuery && (
                     <button
-                      onClick={() => setAdoptedFilter('Todos')}
-                      className={`px-3 py-1 rounded-full font-semibold transition-all ${
-                        adoptedFilter === 'Todos'
-                          ? 'bg-white dark:bg-stone-700 text-primary dark:text-stone-100 shadow-xs'
-                          : 'text-stone-600 dark:text-stone-400'
-                      }`}
+                      onClick={() => setAdoptedSearchQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
                     >
-                      Todos ({adoptedAnimals.length})
+                      <X size={14} />
                     </button>
-                    <button
-                      onClick={() => setAdoptedFilter('Perro')}
-                      className={`px-3 py-1 rounded-full font-semibold transition-all ${
-                        adoptedFilter === 'Perro'
-                          ? 'bg-white dark:bg-stone-700 text-primary dark:text-stone-100 shadow-xs'
-                          : 'text-stone-600 dark:text-stone-400'
-                      }`}
-                    >
-                      🐕 Perros
-                    </button>
-                    <button
-                      onClick={() => setAdoptedFilter('Gato')}
-                      className={`px-3 py-1 rounded-full font-semibold transition-all ${
-                        adoptedFilter === 'Gato'
-                          ? 'bg-white dark:bg-stone-700 text-primary dark:text-stone-100 shadow-xs'
-                          : 'text-stone-600 dark:text-stone-400'
-                      }`}
-                    >
-                      🐈 Gatos
-                    </button>
-                  </div>
-                </div>
-
-                {/* Modal Grid of Adopted Animals */}
-                <div className="p-4 sm:p-6 overflow-y-auto max-h-[60vh] scrollbar-thin">
-                  {filteredAdoptedAnimals.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                      {filteredAdoptedAnimals.map((animal) => (
-                        <Link
-                          key={animal.id}
-                          to={`/animal/${animal.id}`}
-                          onClick={() => setIsAdoptedModalOpen(false)}
-                          className="group bg-stone-50 dark:bg-stone-800/80 rounded-2xl overflow-hidden border border-stone-200/70 dark:border-stone-700/70 hover:shadow-lg transition-all duration-300 flex flex-col"
-                        >
-                          <div className="relative h-36 sm:h-44 overflow-hidden bg-stone-100 dark:bg-stone-800">
-                            <img
-                              src={animal.imageUrl}
-                              alt={animal.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                              loading="lazy"
-                            />
-                            {/* Discreet elegant confetti overlay */}
-                            <AdoptedConfetti />
-                            <div className="absolute top-2 left-2 z-20 pointer-events-none">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-white text-[9px] font-bold rounded-full shadow-xs ${
-                                animal.isJointAdoption ? 'bg-gradient-to-r from-emerald-600 to-rose-600' : 'bg-emerald-600'
-                              }`}>
-                                {animal.isJointAdoption ? (
-                                  <>
-                                    <Heart size={8} className="fill-white" /> Adopción Conjunta
-                                  </>
-                                ) : (
-                                  <>
-                                    <Sparkles size={8} className="text-amber-200 fill-amber-200" /> {animal.gender === 'Hembra' ? 'Adoptada' : 'Adoptado'}
-                                  </>
-                                )}
-                              </span>
-                            </div>
-                            <div className="absolute top-2 right-2 z-20 pointer-events-none">
-                              <span className="px-1.5 py-0.5 bg-white/95 dark:bg-stone-900/90 text-stone-700 dark:text-stone-200 text-[10px] rounded-full shadow-xs border border-stone-200/50 dark:border-stone-700/50">
-                                {animal.species === 'Perro' ? '🐕' : '🐈'}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="p-3 flex flex-col flex-grow">
-                            <h4 className="font-bold text-stone-800 dark:text-stone-100 text-sm group-hover:text-primary transition-colors truncate">
-                              {animal.name}
-                            </h4>
-                            {animal.isJointAdoption && animal.bondedWithId ? (
-                              <p className="text-[11px] text-rose-600 dark:text-rose-400 font-bold truncate mb-2 flex items-center gap-1">
-                                <Heart size={10} className="fill-rose-500 text-rose-500 flex-shrink-0" />
-                                <span className="truncate">
-                                  {animal.gender === 'Macho' ? 'Adoptado' : 'Adoptada'} junto a {animals.find(a => a.id === animal.bondedWithId)?.name || (animal.gender === 'Macho' ? 'su compañero' : 'su compañera')}
-                                </span>
-                              </p>
-                            ) : (
-                              <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate mb-2">
-                                {animal.breed || animal.species}
-                              </p>
-                            )}
-                            <span className="mt-auto text-[10px] text-primary dark:text-teal-400 font-semibold group-hover:underline">
-                              Ver ficha completa →
-                            </span>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-12">
-                      <p className="text-stone-500 text-sm mb-2">No se encontraron animales con el término "{adoptedSearchQuery}".</p>
-                      <button
-                        onClick={() => setAdoptedSearchQuery('')}
-                        className="text-primary text-xs font-bold hover:underline"
-                      >
-                        Limpiar búsqueda
-                      </button>
-                    </div>
                   )}
                 </div>
 
-                {/* Modal Footer */}
-                <div className="p-4 px-6 border-t border-stone-100 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/80 flex items-center justify-between text-xs text-stone-500">
-                  <span>Mostrando {filteredAdoptedAnimals.length} de {adoptedAnimals.length} adoptados</span>
+                {/* Species filter pills */}
+                <div className="inline-flex p-1 bg-stone-200/60 dark:bg-stone-800 rounded-full text-xs self-start sm:self-auto">
                   <button
-                    onClick={() => {
-                      setIsAdoptedModalOpen(false);
-                      setAdoptedSearchQuery('');
-                    }}
-                    className="px-4 py-1.5 rounded-full bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-semibold transition-colors"
+                    onClick={() => setAdoptedFilter('Todos')}
+                    className={`px-3 py-1 rounded-full font-semibold transition-all ${
+                      adoptedFilter === 'Todos'
+                        ? 'bg-white dark:bg-stone-700 text-primary dark:text-stone-100 shadow-xs'
+                        : 'text-stone-600 dark:text-stone-400'
+                    }`}
                   >
-                    Cerrar
+                    Todos ({activeModalAdoptedList.length})
+                  </button>
+                  <button
+                    onClick={() => setAdoptedFilter('Perro')}
+                    className={`px-3 py-1 rounded-full font-semibold transition-all ${
+                      adoptedFilter === 'Perro'
+                        ? 'bg-white dark:bg-stone-700 text-primary dark:text-stone-100 shadow-xs'
+                        : 'text-stone-600 dark:text-stone-400'
+                    }`}
+                  >
+                    🐕 Perros
+                  </button>
+                  <button
+                    onClick={() => setAdoptedFilter('Gato')}
+                    className={`px-3 py-1 rounded-full font-semibold transition-all ${
+                      adoptedFilter === 'Gato'
+                        ? 'bg-white dark:bg-stone-700 text-primary dark:text-stone-100 shadow-xs'
+                        : 'text-stone-600 dark:text-stone-400'
+                    }`}
+                  >
+                    🐈 Gatos
                   </button>
                 </div>
               </div>
+
+              {/* Modal Grid of Adopted Animals */}
+              <div className="p-4 sm:p-6 overflow-y-auto max-h-[60vh] scrollbar-thin">
+                {filteredModalAdoptedAnimals.length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    {filteredModalAdoptedAnimals.map((animal) => (
+                      <Link
+                        key={animal.id}
+                        to={`/animal/${animal.id}`}
+                        onClick={() => setIsAdoptedModalOpen(false)}
+                        className="group bg-stone-50 dark:bg-stone-800/80 rounded-2xl overflow-hidden border border-stone-200/70 dark:border-stone-700/70 hover:shadow-lg transition-all duration-300 flex flex-col"
+                      >
+                        <div className="relative h-36 sm:h-44 overflow-hidden bg-stone-100 dark:bg-stone-800">
+                          <img
+                            src={animal.imageUrl}
+                            alt={animal.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          {/* Discreet elegant confetti overlay */}
+                          <AdoptedConfetti />
+                          <div className="absolute top-2 left-2 z-20 pointer-events-none">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-white text-[9px] font-bold rounded-full shadow-xs ${
+                              animal.isJointAdoption ? 'bg-gradient-to-r from-emerald-600 to-rose-600' : 'bg-emerald-600'
+                            }`}>
+                              {animal.isJointAdoption ? (
+                                <>
+                                  <Heart size={8} className="fill-white" /> Adopción Conjunta
+                                </>
+                              ) : (
+                                <>
+                                  <Sparkles size={8} className="text-amber-200 fill-amber-200" /> {animal.gender === 'Hembra' ? 'Adoptada' : 'Adoptado'}
+                                </>
+                              )}
+                            </span>
+                          </div>
+                          <div className="absolute top-2 right-2 z-20 pointer-events-none">
+                            <span className="px-1.5 py-0.5 bg-white/95 dark:bg-stone-900/90 text-stone-700 dark:text-stone-200 text-[10px] rounded-full shadow-xs border border-stone-200/50 dark:border-stone-700/50">
+                              {animal.species === 'Perro' ? '🐕' : '🐈'}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="p-3 flex flex-col flex-grow">
+                          <h4 className="font-bold text-stone-800 dark:text-stone-100 text-sm group-hover:text-primary transition-colors truncate">
+                            {animal.name}
+                          </h4>
+                          {animal.isJointAdoption && animal.bondedWithId ? (
+                            <p className="text-[11px] text-rose-600 dark:text-rose-400 font-bold truncate mb-2 flex items-center gap-1">
+                              <Heart size={10} className="fill-rose-500 text-rose-500 flex-shrink-0" />
+                              <span className="truncate">
+                                {animal.gender === 'Macho' ? 'Adoptado' : 'Adoptada'} junto a {animals.find(a => a.id === animal.bondedWithId)?.name || (animal.gender === 'Macho' ? 'su compañero' : 'su compañera')}
+                              </span>
+                            </p>
+                          ) : (
+                            <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate mb-2">
+                              {animal.breed || animal.species}
+                            </p>
+                          )}
+                          <span className="mt-auto text-[10px] text-primary dark:text-teal-400 font-semibold group-hover:underline">
+                            Ver ficha completa →
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12">
+                    <p className="text-stone-500 text-sm mb-2">No se encontraron animales con el término "{adoptedSearchQuery}".</p>
+                    <button
+                      onClick={() => setAdoptedSearchQuery('')}
+                      className="text-primary text-xs font-bold hover:underline"
+                    >
+                      Limpiar búsqueda
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-4 px-6 border-t border-stone-100 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/80 flex items-center justify-between text-xs text-stone-500">
+                <span>Mostrando {filteredModalAdoptedAnimals.length} de {activeModalAdoptedList.length} adoptados en {adoptedModalYear}</span>
+                <button
+                  onClick={() => {
+                    setIsAdoptedModalOpen(false);
+                    setAdoptedSearchQuery('');
+                  }}
+                  className="px-4 py-1.5 rounded-full bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-semibold transition-colors"
+                >
+                  Cerrar
+                </button>
+              </div>
             </div>
-          )}
-        </section>
-      )}
+          </div>
+        )}
+      </section>
 
       {/* Reviews Section - Weekly rotating reviews with real adoptantes */}
       <div className="bg-white dark:bg-stone-900 py-10 md:py-12 border-b border-stone-200 dark:border-stone-800 overflow-hidden">
@@ -875,61 +956,73 @@ export const Home: React.FC = () => {
         </div>
       </div>
 
-      {/* Stats Graph Section - Optimized to fit without scroll and interactive by year */}
-      <div className="pt-6 sm:pt-8 pb-12 sm:pb-14 bg-background dark:bg-stone-950 overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6">
+      {/* Stats Graph Section - Ultra-compact horizontal bar chart, interactive by year */}
+      <div className="pt-6 sm:pt-8 pb-10 sm:pb-12 bg-background dark:bg-stone-950 overflow-hidden">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-4">
              <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-800 dark:text-stone-100 flex items-center justify-center gap-2">
-               <Activity className="text-primary" size={24} />
+               <Activity className="text-primary" size={22} />
                <span>Rescates</span>
              </h2>
-             <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 max-w-lg mx-auto">
+             <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-0.5 max-w-lg mx-auto">
                Evolución anual de APA Myanimalsm
              </p>
           </div>
 
-          <div className="w-full overflow-hidden bg-white/50 dark:bg-stone-900/40 p-5 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-stone-800 shadow-xs">
-            <div className="w-full h-52 md:h-64 flex items-end justify-around gap-2 sm:gap-4 border-b border-stone-200 dark:border-stone-800 pb-2">
-               {RESCUE_STATS.map((stat) => {
-                 const isCurrentYear = stat.year === 2026;
-                 return (
-                   <button
-                     key={stat.year}
-                     onClick={() => {
-                       setSelectedYearStat(stat.year);
-                       setYearModalSearch('');
-                       setYearModalFilter('Todos');
-                     }}
-                     className="flex flex-col items-center justify-end w-full group h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1 transition-all"
-                     title={`Haz clic para ver las adopciones de ${stat.year}`}
-                     aria-label={`Ver adopciones del año ${stat.year}`}
-                   >
-                      <div className="mb-1.5 font-bold text-stone-700 dark:text-stone-300 text-[11px] md:text-sm group-hover:text-primary dark:group-hover:text-teal-400 group-hover:scale-110 transition-all">
-                        {stat.count}
-                      </div>
-                      <div 
-                        className={`w-full max-w-[32px] md:max-w-[48px] rounded-t-xl relative shadow-md transition-all duration-300 group-hover:brightness-110 group-hover:-translate-y-1 origin-bottom ${
+          <div className="w-full bg-white/70 dark:bg-stone-900/50 px-3.5 py-3.5 sm:px-5 sm:py-4 rounded-2xl border border-stone-200/80 dark:border-stone-800 shadow-xs">
+            <div className="flex flex-col gap-1.5">
+              {RESCUE_STATS.map((stat) => {
+                const isCurrentYear = stat.year === 2027;
+                const hasInteractiveCards = stat.year === 2026 || stat.year === 2027;
+                const widthPercent = Math.max((stat.count / maxStat) * 100, stat.count > 0 ? 4 : 0);
+                return (
+                  <button
+                    key={stat.year}
+                    onClick={() => {
+                      setSelectedYearStat(stat.year);
+                      setYearModalSearch('');
+                      setYearModalFilter('Todos');
+                    }}
+                    className="w-full flex items-center gap-2.5 sm:gap-3 py-1 px-1.5 rounded-lg hover:bg-stone-100/80 dark:hover:bg-stone-800/70 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors text-left"
+                    title={`Haz clic para ver los rescates de ${stat.year}`}
+                    aria-label={`Ver rescates del año ${stat.year}: ${stat.count}`}
+                  >
+                    <span className={`w-10 sm:w-11 flex-shrink-0 font-bold text-xs sm:text-sm tabular-nums ${
+                      isCurrentYear
+                        ? 'text-teal-700 dark:text-teal-400'
+                        : 'text-stone-600 dark:text-stone-400 group-hover:text-primary dark:group-hover:text-teal-400'
+                    }`}>
+                      {stat.year}
+                    </span>
+
+                    <div className="flex-1 h-4 sm:h-5 bg-stone-100 dark:bg-stone-800/80 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-300 group-hover:brightness-110 ${
                           isCurrentYear
-                            ? 'bg-gradient-to-t from-teal-600 via-teal-500 to-emerald-400 ring-2 ring-teal-400/50 shadow-teal-500/20'
-                            : 'bg-gradient-to-t from-teal-500 to-teal-300 group-hover:from-teal-400 group-hover:to-teal-200'
+                            ? 'bg-gradient-to-r from-teal-700 via-teal-500 to-teal-400'
+                            : 'bg-gradient-to-r from-teal-500 to-teal-300'
                         }`}
-                        style={{ height: `${(stat.count / maxStat) * 100}%` }}
-                      >
-                      </div>
-                      <div className="mt-2.5 font-bold text-stone-500 dark:text-stone-400 text-xs md:text-sm group-hover:text-primary dark:group-hover:text-teal-400 transition-colors flex items-center gap-1">
-                        <span>{stat.year}</span>
-                      </div>
-                      <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap mt-0.5 hidden sm:inline">
-                        {isCurrentYear ? 'Ver fichas' : 'Ver datos'}
+                        style={{ width: `${widthPercent}%` }}
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-end gap-1 w-12 sm:w-20 flex-shrink-0">
+                      <span className="font-bold text-xs sm:text-sm tabular-nums text-stone-800 dark:text-stone-200 group-hover:text-primary dark:group-hover:text-teal-400">
+                        {stat.count}
                       </span>
-                   </button>
-                 );
-               })}
+                      <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">
+                        {hasInteractiveCards ? 'fichas' : 'ver'}
+                      </span>
+                      <ChevronRight size={13} className="text-stone-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex items-center justify-center sm:justify-start mt-4 text-xs text-stone-500 dark:text-stone-400">
-              <span className="flex items-center gap-1 font-medium">
-                <span>💡 Pulsa en cualquier columna para abrir las adopciones gestionadas</span>
+            <div className="flex items-center justify-center sm:justify-start mt-2.5 pt-2 border-t border-stone-100 dark:border-stone-800 text-[11px] text-stone-500 dark:text-stone-400">
+              <span className="font-medium text-center sm:text-left">
+                💡 Pulsa en cualquier año para ver sus datos y fichas
               </span>
             </div>
           </div>
@@ -949,16 +1042,18 @@ export const Home: React.FC = () => {
                 <div>
                   <h3 className="font-serif font-bold text-xl text-stone-800 dark:text-stone-100 flex items-center gap-2">
                     <span>Rescates • {selectedYearStat}</span>
-                    {selectedYearStat === 2026 && (
+                    {selectedYearStat === 2027 && (
                       <span className="text-xs font-sans font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                         Año en curso
                       </span>
                     )}
                   </h3>
                   <p className="text-xs text-stone-500 dark:text-stone-400">
-                    {selectedYearStat === 2026
-                      ? `${adoptedAnimals.length} adopciones con final feliz en 2026 (${animals.length} animales registrados)`
-                      : `${RESCUE_STATS.find(s => s.year === selectedYearStat)?.count} animales rescatados y reubicados en ${selectedYearStat}`}
+                    {selectedYearStat === 2027
+                      ? `${currentAssociationAnimals.length} animales actualmente en la asociación`
+                      : selectedYearStat === 2026
+                        ? `${adopted2026Animals.length} adopciones con final feliz en 2026 (44 animales registrados)`
+                        : `${RESCUE_STATS.find(s => s.year === selectedYearStat)?.count} animales rescatados y reubicados en ${selectedYearStat}`}
                   </p>
                 </div>
               </div>
@@ -991,7 +1086,7 @@ export const Home: React.FC = () => {
                   }`}
                 >
                   <span>{stat.year}</span>
-                  {stat.year === 2026 && (
+                  {stat.year === 2027 && (
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                   )}
                 </button>
@@ -999,7 +1094,7 @@ export const Home: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            {selectedYearStat === 2026 ? (
+            {selectedYearStat === 2026 || selectedYearStat === 2027 ? (
               <>
                 {/* Search & Species filter toolbar */}
                 <div className="p-4 sm:px-6 bg-stone-50 dark:bg-stone-900/50 border-b border-stone-100 dark:border-stone-800 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
@@ -1033,7 +1128,7 @@ export const Home: React.FC = () => {
                           : 'text-stone-600 dark:text-stone-400'
                       }`}
                     >
-                      Todos ({adoptedAnimals.length})
+                      Todos ({selectedYearStat === 2027 ? currentAssociationAnimals.length : adopted2026Animals.length})
                     </button>
                     <button
                       onClick={() => setYearModalFilter('Perro')}
@@ -1058,11 +1153,11 @@ export const Home: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 2026 Adopted Animals Grid */}
+                {/* Interactive Animals Grid (2026 Adopted / 2027 Current) */}
                 <div className="p-4 sm:p-6 overflow-y-auto max-h-[55vh] scrollbar-thin">
-                  {filteredYearAdoptedAnimals.length > 0 ? (
+                  {filteredYearAnimals.length > 0 ? (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                      {filteredYearAdoptedAnimals.map((animal) => (
+                      {filteredYearAnimals.map((animal) => (
                         <Link
                           key={animal.id}
                           to={`/animal/${animal.id}`}
@@ -1077,9 +1172,23 @@ export const Home: React.FC = () => {
                               loading="lazy"
                             />
                             <div className="absolute top-2 left-2">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-600/90 text-white text-[9px] font-bold rounded-full shadow-xs backdrop-blur-xs">
-                                <Heart size={8} className="fill-white" /> {animal.gender === 'Hembra' ? 'Adoptada' : 'Adoptado'}
-                              </span>
+                              {selectedYearStat === 2026 ? (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-600/90 text-white text-[9px] font-bold rounded-full shadow-xs backdrop-blur-xs">
+                                  <Heart size={8} className="fill-white" /> {animal.gender === 'Hembra' ? 'Adoptada' : 'Adoptado'}
+                                </span>
+                              ) : (
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-white text-[9px] font-bold rounded-full shadow-xs backdrop-blur-xs ${
+                                  animal.status === 'Crítico'
+                                    ? 'bg-red-600/90'
+                                    : animal.status === 'Busca acogida urgente'
+                                      ? 'bg-rose-600/90'
+                                      : animal.status === 'Reservado' || animal.status === 'Reservada'
+                                        ? 'bg-amber-500/90'
+                                        : 'bg-teal-600/90'
+                                }`}>
+                                  {formatAnimalStatus(animal.status, animal.gender)}
+                                </span>
+                              )}
                             </div>
                             <div className="absolute top-2 right-2">
                               <span className="px-1.5 py-0.5 bg-black/40 text-white text-[10px] rounded-full backdrop-blur-xs">
@@ -1147,20 +1256,20 @@ export const Home: React.FC = () => {
                   <div>
                     <p className="font-bold">Fichas individuales interactivas</p>
                     <p className="text-amber-700/90 dark:text-amber-300/90 mt-0.5">
-                      Actualmente puedes consultar las fichas completas, nombres y fotografías de todos los animales adoptados en el año <strong>2026</strong> (Finales Felices).
+                      Actualmente puedes consultar las fichas completas, nombres y fotografías de los animales de <strong>2026</strong> y <strong>2027</strong>.
                     </p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => {
-                    setSelectedYearStat(2026);
+                    setSelectedYearStat(2027);
                     setYearModalSearch('');
                     setYearModalFilter('Todos');
                   }}
                   className="bg-primary hover:bg-primary/90 text-white font-bold text-sm px-6 py-3 rounded-full shadow-md transition-all hover:scale-105 flex items-center gap-2"
                 >
-                  <span>Ver animales adoptados en 2026 ({adoptedAnimals.length} fichas)</span>
+                  <span>Ver animales actuales en 2027 ({currentAssociationAnimals.length} fichas)</span>
                   <span>→</span>
                 </button>
               </div>
@@ -1169,9 +1278,11 @@ export const Home: React.FC = () => {
             {/* Modal Footer */}
             <div className="p-4 px-6 border-t border-stone-100 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/80 flex items-center justify-between text-xs text-stone-500">
               <span>
-                {selectedYearStat === 2026
-                  ? `Mostrando ${filteredYearAdoptedAnimals.length} de ${adoptedAnimals.length} adopciones de 2026`
-                  : `Registro oficial histórico consolidado • APA Myanimalsm`}
+                {selectedYearStat === 2027
+                  ? `Mostrando ${filteredYearAnimals.length} de ${currentAssociationAnimals.length} animales en la asociación en 2027`
+                  : selectedYearStat === 2026
+                    ? `Mostrando ${filteredYearAnimals.length} de ${adopted2026Animals.length} adopciones de 2026`
+                    : `Registro oficial histórico consolidado • APA Myanimalsm`}
               </span>
               <button
                 onClick={() => setSelectedYearStat(null)}

@@ -32,6 +32,7 @@ export interface Animal {
   galleryImages?: { url: string; caption?: string }[];
   bondedWithId?: string; // ID del compañero inseparable
   isJointAdoption?: boolean; // Marca si es adopción conjunta obligatoria
+  adoptedYear?: number; // Año de adopción (por defecto 2026 para los adoptados previos)
 }
 
 export interface TeamMember {

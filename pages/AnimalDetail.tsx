@@ -83,6 +83,11 @@ export const AnimalDetail: React.FC = () => {
                       <Heart size={13} className="fill-white flex-shrink-0" />
                       <span>¡ADOPCIÓN CONJUNTA CONSEGUIDA! 🎉</span>
                     </span>
+                  ) : (animal.status === 'Reservado' || animal.status === 'Reservada') ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-amber-500 text-white font-bold text-[11px] sm:text-xs shadow-xs leading-tight">
+                      <Bookmark size={13} className="fill-white flex-shrink-0" />
+                      <span>{animal.gender === 'Hembra' && partnerAnimal.gender === 'Hembra' ? '¡RESERVADAS JUNTAS!' : '¡RESERVADOS JUNTOS!'}</span>
+                    </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-rose-500 text-white font-bold text-[11px] sm:text-xs shadow-xs leading-tight">
                       <Heart size={13} className="fill-white animate-pulse flex-shrink-0" />
@@ -92,7 +97,9 @@ export const AnimalDetail: React.FC = () => {
                   <span className="text-xs font-bold text-rose-700 dark:text-rose-300 whitespace-nowrap">
                     {(animal.status === 'Adoptado' || animal.status === 'Adoptada')
                       ? (animal.gender === 'Hembra' && partnerAnimal.gender === 'Hembra' ? 'Juntas en su hogar ❤️' : 'Juntos en su hogar ❤️')
-                      : 'Inseparables 🐾'}
+                      : (animal.status === 'Reservado' || animal.status === 'Reservada')
+                        ? (animal.gender === 'Hembra' && partnerAnimal.gender === 'Hembra' ? 'Reservadas juntas 💛' : 'Reservados juntos 💛')
+                        : 'Inseparables 🐾'}
                   </span>
                 </div>
                 
@@ -110,7 +117,9 @@ export const AnimalDetail: React.FC = () => {
                       <p className="text-xs text-stone-500 dark:text-stone-400 font-semibold leading-snug">
                         {(animal.status === 'Adoptado' || animal.status === 'Adoptada')
                           ? `${animal.gender === 'Macho' ? 'Adoptado' : 'Adoptada'} conjuntamente con ${partnerAnimal.gender === 'Macho' ? 'su compañero' : partnerAnimal.gender === 'Hembra' ? 'su compañera' : 'su compañero/a'} de vida:`
-                          : `Solo se entrega en adopción junto a ${partnerAnimal.gender === 'Macho' ? 'su compañero' : partnerAnimal.gender === 'Hembra' ? 'su compañera' : 'su compañero/a'}:`}
+                          : (animal.status === 'Reservado' || animal.status === 'Reservada')
+                            ? `${animal.gender === 'Macho' ? 'Reservado' : 'Reservada'} conjuntamente con ${partnerAnimal.gender === 'Macho' ? 'su compañero' : partnerAnimal.gender === 'Hembra' ? 'su compañera' : 'su compañero/a'}:`
+                            : `Solo se entrega en adopción junto a ${partnerAnimal.gender === 'Macho' ? 'su compañero' : partnerAnimal.gender === 'Hembra' ? 'su compañera' : 'su compañero/a'}:`}
                       </p>
                       <h4 className="text-base sm:text-lg font-bold text-stone-800 dark:text-stone-100 mt-0.5 break-words">
                         {partnerAnimal.name} ({partnerAnimal.age})
@@ -250,7 +259,7 @@ export const AnimalDetail: React.FC = () => {
                        ¡{formatAnimalStatus(animal.status, animal.gender)}!
                     </p>
                     <p className="text-stone-600 dark:text-stone-400 text-sm mt-1">
-                       {animal.name} está {animal.gender === 'Macho' ? 'reservado' : 'reservada'} y en proceso de adopción con su futura familia.
+                       {animal.name} está {animal.gender === 'Macho' ? 'reservado' : 'reservada'}{partnerAnimal && animal.isJointAdoption ? ` junto a ${partnerAnimal.name} en adopción conjunta` : ''} y en proceso de adopción con su futura familia.
                     </p>
                  </div>
                  <Link 

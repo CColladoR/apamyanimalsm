@@ -71,7 +71,7 @@ export const Donate: React.FC = () => {
         {/* Sección Destacada para Teaming */}
         {teamingMethod && (
             <div className="max-w-3xl mx-auto mb-16">
-                <div className="bg-gradient-to-r from-teal-500 to-emerald-600 rounded-3xl p-1 shadow-lg transform hover:scale-[1.01] transition-all duration-300">
+                <div className="bg-gradient-to-r from-teal-500 to-teal-700 rounded-3xl p-1 shadow-lg transform hover:scale-[1.01] transition-all duration-300">
                     <div className="bg-white dark:bg-stone-900 rounded-[1.3rem] p-6 md:p-8 h-full relative overflow-hidden">
                         {/* Decoración de fondo */}
                         <div className="absolute top-0 right-0 w-64 h-64 bg-teal-100 dark:bg-teal-900/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>

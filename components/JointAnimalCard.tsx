@@ -54,12 +54,20 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
         {/* Ribbon Header */}
         <div className={`${
           isAdopted
-            ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-rose-600'
-            : 'bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500'
+            ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-rose-500'
+            : isReserved
+              ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500'
+              : 'bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500'
         } text-white px-3 py-2 flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-bold shadow-sm`}>
           <div className="flex items-center gap-1.5 min-w-0">
-            <Users size={13} className={`${isAdopted ? '' : 'animate-pulse'} flex-shrink-0`} />
-            <span className="leading-tight">{isAdopted ? '¡ADOPCIÓN CONJUNTA CONSEGUIDA!' : 'ADOPCIÓN CONJUNTA OBLIGATORIA'}</span>
+            <Users size={13} className={`${isAdopted || isReserved ? '' : 'animate-pulse'} flex-shrink-0`} />
+            <span className="leading-tight">
+              {isAdopted
+                ? '¡ADOPCIÓN CONJUNTA CONSEGUIDA!'
+                : isReserved
+                  ? (areBothFemale ? '¡RESERVADAS JUNTAS!' : '¡RESERVADOS JUNTOS!')
+                  : 'ADOPCIÓN CONJUNTA OBLIGATORIA'}
+            </span>
           </div>
           <span className="bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap flex-shrink-0">
             {statusLabel}
@@ -170,11 +178,19 @@ export const JointAnimalCard: React.FC<JointAnimalCardProps> = ({
         <div className="absolute top-2.5 inset-x-2.5 sm:top-3 sm:inset-x-3 z-20 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
           <div className={`${
             isAdopted
-              ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-rose-600'
-              : 'bg-gradient-to-r from-rose-500 to-amber-500'
+              ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-rose-500'
+              : isReserved
+                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500'
+                : 'bg-gradient-to-r from-rose-500 to-amber-500'
           } text-white px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold shadow-md flex items-center gap-1.5 leading-tight`}>
             <Heart size={12} className="fill-white flex-shrink-0" />
-            <span>{isAdopted ? '¡ADOPCIÓN CONJUNTA CONSEGUIDA! 🎉' : 'ADOPCIÓN CONJUNTA OBLIGATORIA'}</span>
+            <span>
+              {isAdopted
+                ? '¡ADOPCIÓN CONJUNTA CONSEGUIDA! 🎉'
+                : isReserved
+                  ? (areBothFemale ? '¡RESERVADAS JUNTAS! 🎉' : '¡RESERVADOS JUNTOS! 🎉')
+                  : 'ADOPCIÓN CONJUNTA OBLIGATORIA'}
+            </span>
           </div>
 
           <div className="bg-white/95 dark:bg-stone-900/95 backdrop-blur-sm text-stone-800 dark:text-stone-200 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold shadow-md whitespace-nowrap">
